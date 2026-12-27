@@ -9,81 +9,72 @@
   <style>
     body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
     .card-shadow { box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06); }
-    .fade-in { animation: fadeIn 0.25s ease-in-out; }
+    .fade-in { animation: fadeIn 0.22s ease-in-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    /* Sembunyikan scrollbar horizontal pada tab menu mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen pb-14">
 
   <!-- Header -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">R</div>
         <div>
           <h1 class="font-bold text-slate-900 text-base leading-tight">RekberKilat FB</h1>
-          <p class="text-xs text-slate-500">Perantara Jual Beli Aman Facebook & WA</p>
+          <p class="text-[11px] sm:text-xs text-slate-500">Perantara Jual Beli Aman Facebook & WA</p>
         </div>
       </div>
-      <div id="connectionBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+      <div id="connectionBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
         <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
         <span>Sistem Aktif</span>
       </div>
     </div>
+
+    <!-- Navigasi Tab Utama -->
+    <div class="max-w-3xl mx-auto px-4 pb-3">
+      <nav aria-label="Menu Utama" class="grid grid-cols-4 gap-1.5 p-1 bg-slate-100 rounded-2xl border border-slate-200/80">
+        <button type="button" data-tab="tab-buat" onclick="switchTab('tab-buat')"
+          class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-blue-600 shadow-xs">
+          1. Buat Pesanan
+        </button>
+        <button type="button" data-tab="tab-lacak" onclick="switchTab('tab-lacak')"
+          class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 relative">
+          2. Cek & Update
+          <span id="activeOrderDot" class="hidden absolute top-1.5 right-2 w-2 h-2 rounded-full bg-emerald-500"></span>
+        </button>
+        <button type="button" data-tab="tab-alur" onclick="switchTab('tab-alur')"
+          class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+          3. Cara Kerja
+        </button>
+        <button type="button" data-tab="tab-aturan" onclick="switchTab('tab-aturan')"
+          class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+          4. Aturan
+        </button>
+      </nav>
+    </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-5">
+  <main class="max-w-3xl mx-auto px-4 pt-5">
 
-    <!-- Panduan Singkat 4 Langkah (Mudah Dipahami Pemula) -->
-    <section class="bg-blue-50/80 rounded-2xl border border-blue-100 p-4">
-      <h2 class="text-xs font-bold uppercase tracking-wider text-blue-800 mb-2.5">Cara Kerja Transaksi Aman:</h2>
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-        <div class="bg-white p-2.5 rounded-xl border border-blue-100">
-          <span class="inline-block px-2 py-0.5 rounded bg-blue-600 text-white font-bold text-[10px] mb-1">1. Buat Pesanan</span>
-          <p class="text-slate-600 leading-snug">Isi formulir di bawah untuk dapat <strong>Kode Transaksi</strong>.</p>
-        </div>
-        <div class="bg-white p-2.5 rounded-xl border border-blue-100">
-          <span class="inline-block px-2 py-0.5 rounded bg-blue-600 text-white font-bold text-[10px] mb-1">2. Pembeli Bayar</span>
-          <p class="text-slate-600 leading-snug">Pembeli transfer ke rekening Admin lalu konfirmasi bayar.</p>
-        </div>
-        <div class="bg-white p-2.5 rounded-xl border border-blue-100">
-          <span class="inline-block px-2 py-0.5 rounded bg-blue-600 text-white font-bold text-[10px] mb-1">3. Penjual Kirim</span>
-          <p class="text-slate-600 leading-snug">Setelah dana ditahan Admin, penjual kirim barang/akun.</p>
-        </div>
-        <div class="bg-white p-2.5 rounded-xl border border-blue-100">
-          <span class="inline-block px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px] mb-1">4. Dana Cair</span>
-          <p class="text-slate-600 leading-snug">Barang diterima aman, pembeli konfirmasi & dana cair ke penjual.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Kolom Cek Pesanan -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 card-shadow">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 class="text-sm font-bold text-slate-900">Sudah Punya Kode Transaksi? Cek di Sini</h2>
-          <p class="text-xs text-slate-500">Masukkan kode (contoh: <span class="font-mono font-semibold text-slate-700">RKB-8492</span>) untuk melihat status atau update pesanan.</p>
-        </div>
-        <form id="searchForm" class="flex w-full sm:w-auto gap-2">
-          <input type="text" id="searchKodeInput" placeholder="Contoh: RKB-8492" required
-            class="w-full sm:w-48 px-3.5 py-2.5 text-sm font-mono uppercase rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          <button type="submit" id="btnSearch"
-            class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-xl transition shrink-0">
-            Buka Kartu
+    <!-- ===================================================================
+         TAB 1: FORM BUAT PESANAN BARU
+         =================================================================== -->
+    <section id="tab-buat" class="tab-panel fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 card-shadow">
+        <div class="mb-4 pb-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold mb-1">Langkah Awal</span>
+            <h2 class="text-lg font-bold text-slate-900">Buat Pesanan Rekber Baru</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Isi data kesepakatan penjual & pembeli untuk menerbitkan kode transaksi.</p>
+          </div>
+          <button type="button" onclick="switchTab('tab-lacak')"
+            class="text-xs font-semibold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-xl transition">
+            Sudah punya kode? Cek di sini →
           </button>
-        </form>
-      </div>
-    </section>
-
-    <!-- Grid Utama -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-      <!-- Kolom Kiri: Form Buat Pesanan -->
-      <section class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 card-shadow">
-        <div class="mb-4 pb-3 border-b border-slate-100">
-          <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold mb-1">Formulir Baru</span>
-          <h2 class="text-lg font-bold text-slate-900">Buat Pesanan Rekber</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Isi data kesepakatan antara penjual dan pembeli dengan benar.</p>
         </div>
 
         <form id="createOrderForm" class="space-y-4">
@@ -110,49 +101,49 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Nama / FB Penjual</label>
-              <input type="text" id="penjualFb" placeholder="Nama akun penjual" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <input type="text" id="penjualFb" placeholder="Nama akun penjual" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp Penjual</label>
-              <input type="tel" id="penjualWa" placeholder="0812xxxxxxxx" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <input type="tel" id="penjualWa" placeholder="0812xxxxxxxx" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Nama / FB Pembeli</label>
-              <input type="text" id="pembeliFb" placeholder="Nama akun pembeli" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <input type="text" id="pembeliFb" placeholder="Nama akun pembeli" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp Pembeli</label>
-              <input type="tel" id="pembeliWa" placeholder="0857xxxxxxxx" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <input type="tel" id="pembeliWa" placeholder="0857xxxxxxxx" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
           </div>
 
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Barang / Jasa</label>
-            <input type="text" id="namaBarang" placeholder="Contoh: HP Second Mulus / Akun Game" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="text" id="namaBarang" placeholder="Contoh: HP Second Mulus / Akun Game" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Harga Barang (Rp)</label>
-              <input type="number" id="hargaBarang" min="1000" step="500" placeholder="500000" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <input type="number" id="hargaBarang" min="1000" step="500" placeholder="500000" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div id="ongkirWrapper">
               <label class="block text-xs font-semibold text-slate-700 mb-1">Ongkos Kirim (Rp)</label>
-              <input type="number" id="ongkir" min="0" step="500" value="0" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <input type="number" id="ongkir" min="0" step="500" value="0" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Biaya Rekber (Rp)</label>
-              <input type="number" id="feeRekber" min="0" step="500" value="5000" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <input type="number" id="feeRekber" min="0" step="500" value="5000" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Pembeli Transfer Lewat</label>
-              <select id="metodeBayar" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <select id="metodeBayar" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <option value="SeaBank (Bebas Admin BI-FAST)">SeaBank (Gratis Admin)</option>
                 <option value="BCA">BCA</option>
                 <option value="BRI / Mandiri">BRI / Mandiri</option>
@@ -162,7 +153,7 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Biaya Admin Cair ke Penjual</label>
-              <select id="biayaTransferCair" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <select id="biayaTransferCair" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <option value="0">Rp 0 (Gratis Antarbank)</option>
                 <option value="2500">Rp 2.500 (Potong dari Dana Cair)</option>
               </select>
@@ -171,10 +162,10 @@
 
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Rekening / E-Wallet Penjual (Untuk Pencairan)</label>
-            <input type="text" id="rekeningPenjual" placeholder="Contoh: BCA 1234567890 a.n. Budi Santoso" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="text" id="rekeningPenjual" placeholder="Contoh: BCA 1234567890 a.n. Budi Santoso" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
 
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
             <div class="flex justify-between text-slate-600">
               <span>Total yang Harus Ditransfer Pembeli:</span>
               <span id="previewTotalBayar" class="font-bold text-slate-900 text-sm">Rp 5.000</span>
@@ -186,178 +177,262 @@
           </div>
 
           <button type="submit" id="btnSubmitOrder"
-            class="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-sm transition">
+            class="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-sm transition">
             Buat Kartu Pesanan Sekarang
           </button>
         </form>
-      </section>
-
-      <!-- Kolom Kanan: Kartu Status Pesanan -->
-      <section class="lg:col-span-6 space-y-4">
-        <div id="emptyOrderState" class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
-          <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-3 font-bold text-lg">#</div>
-          <h3 class="text-base font-bold text-slate-800">Kartu Pesanan Belum Dibuka</h3>
-          <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto leading-relaxed">
-            Silakan isi formulir pembuatan pesanan, atau ketik <strong>Kode Transaksi</strong> di kolom pencarian atas untuk melihat progres transaksi Anda.
-          </p>
-        </div>
-
-        <div id="orderCard" class="hidden bg-white rounded-2xl border border-slate-200 overflow-hidden card-shadow fade-in">
-          <!-- Header Kartu -->
-          <div class="bg-slate-900 text-white p-5">
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span id="cardKode" class="font-mono text-lg font-extrabold tracking-wide text-blue-300">RKB-0000</span>
-                  <span id="cardJenisBadge" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-800 text-slate-200 border border-slate-700">FISIK</span>
-                </div>
-                <p id="cardWaktu" class="text-[11px] text-slate-400 mt-0.5">-</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <button type="button" id="btnRefreshCard"
-                  class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
-                  ↻ Segarkan
-                </button>
-                <span id="cardStatusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
-                  MENUNGGU PEMBAYARAN
-                </span>
-              </div>
-            </div>
-
-            <!-- 4 Tab Status -->
-            <div class="mt-4 pt-4 border-t border-slate-800 grid grid-cols-4 gap-1.5 text-center text-[10px]">
-              <div id="step1" class="p-1.5 rounded-lg bg-blue-600 text-white font-semibold">1. Dibuat</div>
-              <div id="step2" class="p-1.5 rounded-lg bg-slate-800 text-slate-400">2. Dana Masuk</div>
-              <div id="step3" class="p-1.5 rounded-lg bg-slate-800 text-slate-400">3. Dikirim</div>
-              <div id="step4" class="p-1.5 rounded-lg bg-slate-800 text-slate-400">4. Selesai</div>
-            </div>
-          </div>
-
-          <!-- Rincian Kartu -->
-          <div class="p-5 space-y-4 text-sm">
-            <div>
-              <div class="text-xs text-slate-500">Barang / Jasa yang Dibeli</div>
-              <div id="cardBarang" class="font-bold text-slate-900 text-base mt-0.5">-</div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
-              <div>
-                <span class="text-slate-500 block">Penjual</span>
-                <span id="cardPenjual" class="font-bold text-slate-800">-</span>
-              </div>
-              <div>
-                <span class="text-slate-500 block">Pembeli</span>
-                <span id="cardPembeli" class="font-bold text-slate-800">-</span>
-              </div>
-              <div>
-                <span class="text-slate-500 block">Transfer Lewat</span>
-                <span id="cardMetode" class="font-semibold text-slate-700">-</span>
-              </div>
-              <div>
-                <span class="text-slate-500 block">Rekening Penjual</span>
-                <span id="cardRekeningPenjual" class="font-semibold text-slate-700">-</span>
-              </div>
-            </div>
-
-            <div class="border-t border-b border-slate-100 py-3 space-y-1.5 text-xs">
-              <div class="flex justify-between text-slate-600"><span>Harga Barang</span><span id="cardHarga" class="font-medium text-slate-800">Rp 0</span></div>
-              <div id="cardOngkirRow" class="flex justify-between text-slate-600"><span>Ongkos Kirim</span><span id="cardOngkir" class="font-medium text-slate-800">Rp 0</span></div>
-              <div class="flex justify-between text-slate-600"><span>Biaya Rekber</span><span id="cardFee" class="font-medium text-slate-800">Rp 0</span></div>
-              <div class="flex justify-between text-slate-600"><span>Admin Antarbank</span><span id="cardPotonganBank" class="font-medium text-slate-800">Rp 0</span></div>
-              <div class="flex justify-between pt-2 border-t border-slate-100 text-sm font-bold text-slate-900">
-                <span>Total Transfer Pembeli</span><span id="cardTotalBayar" class="text-blue-600">Rp 0</span>
-              </div>
-              <div class="flex justify-between text-xs font-bold text-emerald-700">
-                <span>Dana Cair ke Penjual</span><span id="cardDanaCair">Rp 0</span>
-              </div>
-            </div>
-
-            <div class="space-y-2 text-xs">
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span class="font-semibold text-slate-700 block mb-0.5">Catatan Pembayaran Pembeli:</span>
-                <span id="cardBuktiBayar" class="text-slate-600">Pembeli belum konfirmasi transfer.</span>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span id="cardLabelResi" class="font-semibold text-slate-700 block mb-0.5">Nomor Resi / Info Pengiriman:</span>
-                <span id="cardResi" class="text-slate-600">Menunggu penjual mengirim barang/akses.</span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-              <button type="button" id="btnCopyFormat"
-                class="py-2.5 px-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 font-semibold text-xs transition">
-                Salin Rincian ke Chat FB / WA
-              </button>
-              <a id="btnSendWaAdmin" href="#" target="_blank" rel="noopener"
-                class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs text-center transition">
-                Chat WhatsApp Admin
-              </a>
-            </div>
-          </div>
-
-          <!-- Panel Update Status -->
-          <div class="bg-slate-50 border-t border-slate-200 p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Ubah Status Pesanan</h4>
-              <span class="text-[11px] text-slate-500">Gunakan PIN masing-masing</span>
-            </div>
-
-            <form id="actionStatusForm" class="space-y-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih Tindakan Anda</label>
-                <select id="nextActionSelect" class="w-full px-3 py-2.5 text-xs font-semibold rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  <option value="BAYAR_PEMBELI">1. [Pembeli] Saya Sudah Transfer ke Admin</option>
-                  <option value="VERIFIKASI_ADMIN">2. [Admin] Dana Masuk & Ditahan</option>
-                  <option value="KIRIM_PENJUAL">3. [Penjual] Barang / Akun Sudah Dikirim</option>
-                  <option value="SELESAI_PEMBELI">4. [Pembeli] Barang Diterima Aman (Cairkan Dana)</option>
-                  <option value="CAIR_ADMIN">5. [Admin] Dana Sudah Ditransfer ke Penjual</option>
-                  <option value="SENGKETA">! Ajukan Komplain / Bantuan Admin</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan / Nomor Resi / Nama Pengirim</label>
-                <input type="text" id="actionNoteInput" placeholder="Contoh: Sudah transfer a.n. Andi / Resi JNE 123456"
-                  class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Masukkan PIN Anda</label>
-                  <input type="password" id="actionPinInput" maxlength="8" placeholder="4 digit PIN" required
-                    class="w-full px-3 py-2 text-xs font-mono rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                </div>
-                <div class="flex items-end">
-                  <button type="submit" id="btnUpdateStatus"
-                    class="w-full py-2 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition h-[34px]">
-                    Kirim Konfirmasi
-                  </button>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- Aturan Singkat -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-5 card-shadow">
-      <h3 class="text-sm font-bold text-slate-900 mb-2.5">Penting Demi Keamanan Bersama</h3>
-      <ul class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-600">
-        <li class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-          <strong class="text-slate-800 block mb-0.5">1. Rekam Video Saat Buka Paket / Login</strong>
-          Wajib merekam video tanpa jeda saat membuka paket atau login akun pertama kali sebagai bukti jika terjadi kendala.
-        </li>
-        <li class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-          <strong class="text-slate-800 block mb-0.5">2. Jaga Kerahasiaan PIN Anda</strong>
-          Jangan pernah memberikan <strong>PIN Pembeli</strong> kepada penjual sebelum barang/akun diterima dan dicek.
-        </li>
-        <li class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-          <strong class="text-slate-800 block mb-0.5">3. Transfer Hanya ke Rekening Resmi</strong>
-          Pastikan nomor rekening tujuan transfer sesuai dengan informasi resmi dari Admin RekberKilat FB.
-        </li>
-      </ul>
+      </div>
     </section>
+
+    <!-- ===================================================================
+         TAB 2: CEK KODE TRANSAKSI, KARTU STATUS & UPDATE KONFIRMASI
+         =================================================================== -->
+    <section id="tab-lacak" class="tab-panel hidden space-y-4 fade-in">
+      <!-- Pencarian Kode -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 card-shadow">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Cek Kode Transaksi</h2>
+            <p class="text-xs text-slate-500">Masukkan kode (contoh: <span class="font-mono font-semibold text-slate-700">RKB-8492</span>) untuk melihat status atau kirim konfirmasi.</p>
+          </div>
+          <form id="searchForm" class="flex w-full sm:w-auto gap-2">
+            <input type="text" id="searchKodeInput" placeholder="Contoh: RKB-8492" required
+              class="w-full sm:w-48 px-3.5 py-2.5 text-sm font-mono uppercase rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <button type="submit" id="btnSearch"
+              class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-xl transition shrink-0">
+              Buka Kartu
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- State Kosong -->
+      <div id="emptyOrderState" class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-3 font-bold text-lg">#</div>
+        <h3 class="text-base font-bold text-slate-800">Belum Ada Kartu Transaksi Dibuka</h3>
+        <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto leading-relaxed">
+          Ketik <strong>Kode Transaksi</strong> pada kolom di atas, atau buka tab <strong>1. Buat Pesanan</strong> untuk membuat transaksi baru.
+        </p>
+        <button type="button" onclick="switchTab('tab-buat')"
+          class="mt-4 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+          + Buat Pesanan Baru
+        </button>
+      </div>
+
+      <!-- Kartu Pesanan Aktif -->
+      <div id="orderCard" class="hidden bg-white rounded-2xl border border-slate-200 overflow-hidden card-shadow fade-in">
+        <!-- Header Kartu -->
+        <div class="bg-slate-900 text-white p-5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="cardKode" class="font-mono text-lg font-extrabold tracking-wide text-blue-300">RKB-0000</span>
+                <span id="cardJenisBadge" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-800 text-slate-200 border border-slate-700">FISIK</span>
+              </div>
+              <p id="cardWaktu" class="text-[11px] text-slate-400 mt-0.5">-</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btnRefreshCard"
+                class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                ↻ Segarkan
+              </button>
+              <span id="cardStatusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                MENUNGGU PEMBAYARAN
+              </span>
+            </div>
+          </div>
+
+          <!-- 4 Tab Progress Status -->
+          <div class="mt-4 pt-4 border-t border-slate-800 grid grid-cols-4 gap-1.5 text-center text-[10px]">
+            <div id="step1" class="p-1.5 rounded-lg bg-blue-600 text-white font-semibold">1. Dibuat</div>
+            <div id="step2" class="p-1.5 rounded-lg bg-slate-800 text-slate-400">2. Dana Masuk</div>
+            <div id="step3" class="p-1.5 rounded-lg bg-slate-800 text-slate-400">3. Dikirim</div>
+            <div id="step4" class="p-1.5 rounded-lg bg-slate-800 text-slate-400">4. Selesai</div>
+          </div>
+        </div>
+
+        <!-- Rincian Kartu -->
+        <div class="p-5 space-y-4 text-sm">
+          <div>
+            <div class="text-xs text-slate-500">Barang / Jasa yang Dibeli</div>
+            <div id="cardBarang" class="font-bold text-slate-900 text-base mt-0.5">-</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+            <div>
+              <span class="text-slate-500 block">Penjual</span>
+              <span id="cardPenjual" class="font-bold text-slate-800">-</span>
+            </div>
+            <div>
+              <span class="text-slate-500 block">Pembeli</span>
+              <span id="cardPembeli" class="font-bold text-slate-800">-</span>
+            </div>
+            <div>
+              <span class="text-slate-500 block">Transfer Lewat</span>
+              <span id="cardMetode" class="font-semibold text-slate-700">-</span>
+            </div>
+            <div>
+              <span class="text-slate-500 block">Rekening Penjual</span>
+              <span id="cardRekeningPenjual" class="font-semibold text-slate-700">-</span>
+            </div>
+          </div>
+
+          <div class="border-t border-b border-slate-100 py-3 space-y-1.5 text-xs">
+            <div class="flex justify-between text-slate-600"><span>Harga Barang</span><span id="cardHarga" class="font-medium text-slate-800">Rp 0</span></div>
+            <div id="cardOngkirRow" class="flex justify-between text-slate-600"><span>Ongkos Kirim</span><span id="cardOngkir" class="font-medium text-slate-800">Rp 0</span></div>
+            <div class="flex justify-between text-slate-600"><span>Biaya Rekber</span><span id="cardFee" class="font-medium text-slate-800">Rp 0</span></div>
+            <div class="flex justify-between text-slate-600"><span>Admin Antarbank</span><span id="cardPotonganBank" class="font-medium text-slate-800">Rp 0</span></div>
+            <div class="flex justify-between pt-2 border-t border-slate-100 text-sm font-bold text-slate-900">
+              <span>Total Transfer Pembeli</span><span id="cardTotalBayar" class="text-blue-600">Rp 0</span>
+            </div>
+            <div class="flex justify-between text-xs font-bold text-emerald-700">
+              <span>Dana Cair ke Penjual</span><span id="cardDanaCair">Rp 0</span>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="font-semibold text-slate-700 block mb-0.5">Catatan Pembayaran Pembeli:</span>
+              <span id="cardBuktiBayar" class="text-slate-600">Pembeli belum konfirmasi transfer.</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span id="cardLabelResi" class="font-semibold text-slate-700 block mb-0.5">Nomor Resi / Info Pengiriman:</span>
+              <span id="cardResi" class="text-slate-600">Menunggu penjual mengirim barang/akses.</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <button type="button" id="btnCopyFormat"
+              class="py-2.5 px-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 font-semibold text-xs transition">
+              Salin Rincian ke Chat FB / WA
+            </button>
+            <a id="btnSendWaAdmin" href="#" target="_blank" rel="noopener"
+              class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs text-center transition">
+              Chat WhatsApp Admin
+            </a>
+          </div>
+        </div>
+
+        <!-- Panel Update Status -->
+        <div class="bg-slate-50 border-t border-slate-200 p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Ubah Status Pesanan</h4>
+            <span class="text-[11px] text-slate-500">Gunakan PIN masing-masing</span>
+          </div>
+
+          <form id="actionStatusForm" class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih Tindakan Anda</label>
+              <select id="nextActionSelect" class="w-full px-3 py-2.5 text-xs font-semibold rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="BAYAR_PEMBELI">1. [Pembeli] Saya Sudah Transfer ke Admin</option>
+                <option value="VERIFIKASI_ADMIN">2. [Admin] Dana Masuk & Ditahan</option>
+                <option value="KIRIM_PENJUAL">3. [Penjual] Barang / Akun Sudah Dikirim</option>
+                <option value="SELESAI_PEMBELI">4. [Pembeli] Barang Diterima Aman (Cairkan Dana)</option>
+                <option value="CAIR_ADMIN">5. [Admin] Dana Sudah Ditransfer ke Penjual</option>
+                <option value="SENGKETA">! Ajukan Komplain / Bantuan Admin</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan / Nomor Resi / Nama Pengirim</label>
+              <input type="text" id="actionNoteInput" placeholder="Contoh: Sudah transfer a.n. Andi / Resi JNE 123456"
+                class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Masukkan PIN Anda</label>
+                <input type="password" id="actionPinInput" maxlength="8" placeholder="4 digit PIN" required
+                  class="w-full px-3 py-2 text-xs font-mono rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div class="flex items-end">
+                <button type="submit" id="btnUpdateStatus"
+                  class="w-full py-2 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition h-[34px]">
+                  Kirim Konfirmasi
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 3: CARA KERJA TRANSAKSI AMAN
+         =================================================================== -->
+    <section id="tab-alur" class="tab-panel hidden fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 card-shadow space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold mb-1">Panduan Pengguna</span>
+          <h2 class="text-lg font-bold text-slate-900">4 Langkah Cara Kerja RekberKilat FB</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Alur sederhana agar penjual dan pembeli sama-sama tenang saat bertransaksi.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100 space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-600 text-white font-bold text-[11px]">Langkah 1: Buat Pesanan</span>
+            <h3 class="font-bold text-slate-900 text-sm pt-1">Isi Formulir & Dapatkan Kode</h3>
+            <p class="text-slate-600 leading-relaxed">Penjual atau pembeli mengisi detail barang dan harga di tab <strong>1. Buat Pesanan</strong>. Sistem akan menerbitkan <strong>Kode Transaksi</strong> beserta <strong>PIN Pembeli</strong> dan <strong>PIN Penjual</strong> secara terpisah.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100 space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-600 text-white font-bold text-[11px]">Langkah 2: Pembeli Transfer</span>
+            <h3 class="font-bold text-slate-900 text-sm pt-1">Dana Ditahan Aman oleh Admin</h3>
+            <p class="text-slate-600 leading-relaxed">Pembeli mentransfer total pembayaran ke rekening resmi Admin, lalu melakukan konfirmasi di tab <strong>2. Cek & Update</strong> menggunakan <strong>PIN Pembeli</strong>.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100 space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-600 text-white font-bold text-[11px]">Langkah 3: Penjual Kirim</span>
+            <h3 class="font-bold text-slate-900 text-sm pt-1">Input Resi atau Serah Terima Akun</h3>
+            <p class="text-slate-600 leading-relaxed">Setelah status berubah menjadi <strong>Dana Aman di Admin</strong>, penjual mengirim paket atau akun lalu menginput resi/bukti memakai <strong>PIN Penjual</strong>.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100 space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-600 text-white font-bold text-[11px]">Langkah 4: Dana Cair</span>
+            <h3 class="font-bold text-slate-900 text-sm pt-1">Barang Dicek & Dana Diteruskan</h3>
+            <p class="text-slate-600 leading-relaxed">Setelah barang/akun diterima dan dicek sesuai kesepakatan, pembeli mengonfirmasi selesai memakai <strong>PIN Pembeli</strong> dan Admin mencairkan dana ke penjual.</p>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button type="button" onclick="switchTab('tab-buat')"
+            class="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm rounded-xl transition">
+            Mulai Buat Pesanan Sekarang →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 4: ATURAN KEAMANAN TRANSAKSI
+         =================================================================== -->
+    <section id="tab-aturan" class="tab-panel hidden fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 card-shadow space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-700 text-xs font-semibold mb-1">Wajib Dibaca</span>
+          <h2 class="text-lg font-bold text-slate-900">Aturan Keamanan Bersama</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Patuhi 3 aturan utama berikut agar transaksi Anda terlindungi sepenuhnya.</p>
+        </div>
+
+        <div class="space-y-3 text-xs text-slate-600">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <strong class="text-slate-900 text-sm block mb-1">1. Rekam Video Saat Buka Paket / Login Pertama Kali</strong>
+            <p class="leading-relaxed">Pembeli wajib merekam video tanpa jeda (*uncut*) sejak paket masih tersegel (untuk barang fisik) atau saat pertama kali login dan mengubah data akun (untuk produk digital). Video ini merupakan syarat wajib apabila terjadi komplain atau ketidaksesuaian barang.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <strong class="text-slate-900 text-sm block mb-1">2. Jaga Kerahasiaan PIN Masing-Masing</strong>
+            <p class="leading-relaxed">Sistem memisahkan <strong>PIN Pembeli</strong> dan <strong>PIN Penjual</strong>. Jangan pernah memberikan PIN Pembeli kepada penjual atau pihak lain sebelum barang/akun benar-benar diterima dan dicek dengan teliti.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <strong class="text-slate-900 text-sm block mb-1">3. Transfer Hanya ke Rekening Resmi Admin</strong>
+            <p class="leading-relaxed">Pastikan nomor rekening atau e-wallet tujuan transfer sesuai dengan informasi resmi yang dikonfirmasi langsung oleh Admin <strong>RekberKilat FB</strong>. Waspada terhadap pihak yang mengatasnamakan admin melalui pesan pribadi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Modal PIN -->
@@ -384,7 +459,7 @@
       </div>
       <div class="flex gap-2">
         <button type="button" id="btnCopyModalInfo" class="flex-1 py-2.5 px-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition">Salin Kode & PIN</button>
-        <button type="button" id="btnCloseModalOk" class="py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs rounded-xl transition">Selesai</button>
+        <button type="button" id="btnCloseModalOk" class="py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs rounded-xl transition">Lihat Kartu</button>
       </div>
     </div>
   </div>
@@ -396,11 +471,27 @@
     const CONFIG = {
       GAS_WEB_APP_URL: "https://script.google.com/macros/s/AKfycbyamviO7PlRrtOb37-WXrhNYVMbl6UEWbnJbXyim-tcrNkVvBufefzH7mRFdRIn768n-A/exec",
       ADMIN_WA_NUMBER: "6289525806322",
-      PUBLIC_SITE_URL: "https://sites.google.com/view/rekberinajan/rekber"
+      PUBLIC_SITE_URL: "https://rekberkilat.vercel.app/"
     };
 
     let currentOrder = null;
     let lastCreatedPins = null;
+
+    // Navigasi antar Tab Utama
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.add("hidden");
+      });
+      const target = document.getElementById(tabId);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const isActive = btn.getAttribute("data-tab") === tabId;
+        btn.className = isActive
+          ? "tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-blue-600 shadow-xs relative"
+          : "tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 relative";
+      });
+    }
 
     function formatRp(angka) {
       return "Rp " + Number(angka || 0).toLocaleString("id-ID");
@@ -469,6 +560,8 @@
 
       document.getElementById("emptyOrderState").classList.add("hidden");
       document.getElementById("orderCard").classList.remove("hidden");
+      document.getElementById("activeOrderDot").classList.remove("hidden");
+      document.getElementById("searchKodeInput").value = order.kode;
 
       document.getElementById("cardKode").textContent = order.kode;
       document.getElementById("cardJenisBadge").textContent = order.jenisProduk;
@@ -616,6 +709,7 @@
 
         if (result.status === "success") {
           renderOrderCard(result.data || payload);
+          switchTab("tab-lacak"); // Otomatis pindah ke tab kartu transaksi
           lastCreatedPins = { kode: payload.kode, pinPembeli: payload.pinPembeli, pinPenjual: payload.pinPenjual };
           document.getElementById("modalKode").textContent = payload.kode;
           document.getElementById("modalPinPembeli").textContent = payload.pinPembeli;
