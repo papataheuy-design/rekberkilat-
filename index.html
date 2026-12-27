@@ -14,12 +14,43 @@
     /* Sembunyikan scrollbar horizontal pada tab menu mobile */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Animasi spotlight tur panduan */
+    .tour-highlight {
+      position: relative;
+      z-index: 60 !important;
+      background-color: #ffffff !important;
+      color: #2563eb !important;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.75), 0 0 24px rgba(37, 99, 235, 0.9) !important;
+      animation: pulseRing 1.5s infinite;
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
   </style>
 </head>
 <body class="min-h-screen pb-14">
 
+  <!-- Overlay Tur Panduan Interaktif (Spotlight) -->
+  <div id="tourBackdrop" class="hidden fixed inset-0 z-40 bg-slate-950/75 backdrop-blur-[1px] transition-opacity duration-300"></div>
+  <div id="tourTooltip" class="hidden fixed z-50 left-1/2 -translate-x-1/2 top-36 sm:top-40 w-[92%] max-w-sm bg-white rounded-2xl p-4 shadow-2xl border border-blue-200 fade-in">
+    <div class="flex items-center justify-between mb-1.5">
+      <span id="tourStepBadge" class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-[11px]">Panduan 1 dari 4</span>
+      <button type="button" onclick="endTour()" class="text-[11px] font-semibold text-slate-400 hover:text-slate-700">Lewati</button>
+    </div>
+    <h3 id="tourTitle" class="text-sm font-extrabold text-slate-900 mb-1">Judul Langkah</h3>
+    <p id="tourDesc" class="text-xs text-slate-600 leading-relaxed mb-3.5">Deskripsi singkat tab.</p>
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex gap-1" id="tourDots"></div>
+      <button type="button" id="btnTourNext" onclick="nextTourStep()"
+        class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition shadow-xs">
+        Lanjut →
+      </button>
+    </div>
+  </div>
+
   <!-- Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+  <header id="mainHeader" class="bg-white border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">R</div>
@@ -28,29 +59,35 @@
           <p class="text-[11px] sm:text-xs text-slate-500">Perantara Jual Beli Aman Facebook & WA</p>
         </div>
       </div>
-      <div id="connectionBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
-        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span>Sistem Aktif</span>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="startTour()" title="Lihat panduan fungsi tab"
+          class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+          ? Panduan
+        </button>
+        <div id="connectionBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Sistem Aktif</span>
+        </div>
       </div>
     </div>
 
     <!-- Navigasi Tab Utama -->
     <div class="max-w-3xl mx-auto px-4 pb-3">
       <nav aria-label="Menu Utama" class="grid grid-cols-4 gap-1.5 p-1 bg-slate-100 rounded-2xl border border-slate-200/80">
-        <button type="button" data-tab="tab-buat" onclick="switchTab('tab-buat')"
+        <button type="button" id="nav-tab-buat" data-tab="tab-buat" onclick="switchTab('tab-buat')"
           class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-blue-600 shadow-xs">
           1. Buat Pesanan
         </button>
-        <button type="button" data-tab="tab-lacak" onclick="switchTab('tab-lacak')"
+        <button type="button" id="nav-tab-lacak" data-tab="tab-lacak" onclick="switchTab('tab-lacak')"
           class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 relative">
           2. Cek & Update
           <span id="activeOrderDot" class="hidden absolute top-1.5 right-2 w-2 h-2 rounded-full bg-emerald-500"></span>
         </button>
-        <button type="button" data-tab="tab-alur" onclick="switchTab('tab-alur')"
+        <button type="button" id="nav-tab-alur" data-tab="tab-alur" onclick="switchTab('tab-alur')"
           class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
           3. Cara Kerja
         </button>
-        <button type="button" data-tab="tab-aturan" onclick="switchTab('tab-aturan')"
+        <button type="button" id="nav-tab-aturan" data-tab="tab-aturan" onclick="switchTab('tab-aturan')"
           class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
           4. Aturan
         </button>
@@ -825,7 +862,88 @@
       }
     });
 
+    // =========================================================================
+    // ANIMASI TUR PANDUAN AWAL (SPOTLIGHT OVERLAY)
+    // =========================================================================
+    const TOUR_STEPS = [
+      {
+        navId: "nav-tab-aturan",
+        tabId: "tab-aturan",
+        title: "4. Baca Aturan Keamanan Dulu",
+        desc: "Ketahui syarat wajib seperti rekam video buka paket/login & kerahasiaan PIN sebelum bertransaksi."
+      },
+      {
+        navId: "nav-tab-alur",
+        tabId: "tab-alur",
+        title: "3. Pahami Cara Kerjanya",
+        desc: "Lihat 4 langkah singkat bagaimana dana pembeli ditahan aman sampai barang diterima."
+      },
+      {
+        navId: "nav-tab-buat",
+        tabId: "tab-buat",
+        title: "1. Buat Pesanan Baru di Sini",
+        desc: "Isi detail kesepakatan penjual & pembeli untuk menerbitkan Kode Transaksi dan PIN."
+      },
+      {
+        navId: "nav-tab-lacak",
+        tabId: "tab-lacak",
+        title: "2. Cek Status & Konfirmasi PIN",
+        desc: "Masukkan Kode RKB untuk memantau status dana, input resi, atau konfirmasi barang diterima."
+      }
+    ];
+
+    let tourIndex = 0;
+
+    function renderTourStep() {
+      const step = TOUR_STEPS[tourIndex];
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("tour-highlight"));
+
+      const activeBtn = document.getElementById(step.navId);
+      if (activeBtn) activeBtn.classList.add("tour-highlight");
+      switchTab(step.tabId);
+
+      document.getElementById("tourStepBadge").textContent = `Panduan ${tourIndex + 1} dari ${TOUR_STEPS.length}`;
+      document.getElementById("tourTitle").textContent = step.title;
+      document.getElementById("tourDesc").textContent = step.desc;
+      document.getElementById("btnTourNext").textContent = tourIndex === TOUR_STEPS.length - 1 ? "Mulai Pakai ✓" : "Lanjut →";
+
+      const dotsHtml = TOUR_STEPS.map((_, idx) =>
+        `<span class="h-1.5 rounded-full transition-all ${idx === tourIndex ? "w-5 bg-blue-600" : "w-1.5 bg-slate-200"}"></span>`
+      ).join("");
+      document.getElementById("tourDots").innerHTML = dotsHtml;
+    }
+
+    function startTour() {
+      tourIndex = 0;
+      document.getElementById("mainHeader").classList.remove("z-30");
+      document.getElementById("mainHeader").classList.add("z-50");
+      document.getElementById("tourBackdrop").classList.remove("hidden");
+      document.getElementById("tourTooltip").classList.remove("hidden");
+      renderTourStep();
+    }
+
+    function nextTourStep() {
+      if (tourIndex < TOUR_STEPS.length - 1) {
+        tourIndex++;
+        renderTourStep();
+      } else {
+        endTour();
+      }
+    }
+
+    function endTour() {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("tour-highlight"));
+      document.getElementById("mainHeader").classList.remove("z-50");
+      document.getElementById("mainHeader").classList.add("z-30");
+      document.getElementById("tourBackdrop").classList.add("hidden");
+      document.getElementById("tourTooltip").classList.add("hidden");
+      switchTab("tab-buat"); // Kembali siap di tab Buat Pesanan
+    }
+
     updatePricePreview();
+    window.addEventListener("DOMContentLoaded", () => {
+      setTimeout(startTour, 350);
+    });
   </script>
 </body>
 </html>
