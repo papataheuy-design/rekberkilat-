@@ -3,947 +3,905 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RekberKilat FB — Jual Beli Aman</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Sewing Training Studio — FB, Komen, DM & Robot Control</title>
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
-    .card-shadow { box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06); }
-    .fade-in { animation: fadeIn 0.22s ease-in-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    /* Sembunyikan scrollbar horizontal pada tab menu mobile */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    /* Animasi spotlight tur panduan */
-    .tour-highlight {
-      position: relative;
-      z-index: 60 !important;
-      background-color: #ffffff !important;
-      color: #2563eb !important;
-      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.75), 0 0 24px rgba(37, 99, 235, 0.9) !important;
-      animation: pulseRing 1.5s infinite;
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #10b981;
+      --blue: #3b82f6;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
     }
-    @keyframes pulseRing {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .sub {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .badge.online {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge.warn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+    }
+
+    .badge.err {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 10px 0 5px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #090e1a;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      background: var(--blue);
+      color: #fff;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #022c22;
+    }
+
+    button.warn {
+      background: var(--amber);
+      color: #1f1300;
+    }
+
+    button.ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.chip {
+      padding: 6px 10px;
+      font-size: 12px;
+      background: var(--surface-2);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .mode-btn {
+      background: #090e1a;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .mode-btn.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--primary);
+      color: #6ee7b7;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .nav-tabs button {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 6px;
+      font-size: 12.5px;
+    }
+
+    .nav-tabs button.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .feed-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .feed-item {
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .feed-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sender {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .msg-bubble {
+      background: var(--surface-2);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .replied-box {
+      background: rgba(16, 185, 129, 0.1);
+      border-left: 3px solid var(--primary);
+      padding: 8px 10px;
+      font-size: 13px;
+      color: #a7f3d0;
+      border-radius: 6px;
+    }
+
+    .reply-controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .reply-controls input {
+      flex: 1;
+    }
+
+    .toast {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+      display: none;
+      word-break: break-word;
+    }
+
+    .toast.show { display: block; }
+    .toast.ok { border-color: var(--primary); color: #6ee7b7; }
+    .toast.err { border-color: var(--danger); color: #fca5a5; }
+
+    @media (max-width: 640px) {
+      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+      .mode-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body class="min-h-screen pb-14">
-
-  <!-- Overlay Tur Panduan Interaktif (Spotlight) -->
-  <div id="tourBackdrop" class="hidden fixed inset-0 z-40 bg-slate-950/75 backdrop-blur-[1px] transition-opacity duration-300"></div>
-  <div id="tourTooltip" class="hidden fixed z-50 left-1/2 -translate-x-1/2 top-36 sm:top-40 w-[92%] max-w-sm bg-white rounded-2xl p-4 shadow-2xl border border-blue-200 fade-in">
-    <div class="flex items-center justify-between mb-1.5">
-      <span id="tourStepBadge" class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-[11px]">Panduan 1 dari 4</span>
-      <button type="button" onclick="endTour()" class="text-[11px] font-semibold text-slate-400 hover:text-slate-700">Lewati</button>
-    </div>
-    <h3 id="tourTitle" class="text-sm font-extrabold text-slate-900 mb-1">Judul Langkah</h3>
-    <p id="tourDesc" class="text-xs text-slate-600 leading-relaxed mb-3.5">Deskripsi singkat tab.</p>
-    <div class="flex items-center justify-between gap-2">
-      <div class="flex gap-1" id="tourDots"></div>
-      <button type="button" id="btnTourNext" onclick="nextTourStep()"
-        class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition shadow-xs">
-        Lanjut →
-      </button>
-    </div>
-  </div>
-
-  <!-- Header -->
-  <header id="mainHeader" class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">R</div>
+<body>
+  <div class="container">
+    <!-- HEADER & KONEKSI -->
+    <div class="card">
+      <div class="header-top">
         <div>
-          <h1 class="font-bold text-slate-900 text-base leading-tight">RekberKilat FB</h1>
-          <p class="text-[11px] sm:text-xs text-slate-500">Perantara Jual Beli Aman Facebook & WA</p>
+          <h1>Sewing Training Studio</h1>
+          <p class="sub">Kelola postingan, komentar & DM Facebook Page langsung dari Google Sheet</p>
         </div>
+        <span id="connBadge" class="badge">Belum Terhubung</span>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" onclick="startTour()" title="Lihat panduan fungsi tab"
-          class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
-          ? Panduan
-        </button>
-        <div id="connectionBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span>Sistem Aktif</span>
+
+      <label for="scriptUrl">URL Web App Google Apps Script (<code>.../exec</code>)</label>
+      <div class="row">
+        <input id="scriptUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1" />
+        <button onclick="saveAndSync()">Simpan & Sinkronkan</button>
+        <button class="ghost" onclick="runSetupSheet()">Setup Tab Sheet</button>
+        <button class="ghost" onclick="runResetDashboard()">Reset</button>
+      </div>
+      <div id="globalToast" class="toast"></div>
+    </div>
+
+    <!-- KONTROL MODE ROBOT -->
+    <div class="card">
+      <div class="header-top">
+        <div>
+          <h2 style="margin:0">Kontrol Mode Robot</h2>
+          <p class="sub">Mode aktif: <b id="activeModeLabel">SEMI</b></p>
         </div>
+        <button class="warn" onclick="runAutomationNow()">Jalankan Otomatisasi Sekarang</button>
+      </div>
+      <div class="mode-grid">
+        <button id="mode-MANUAL" class="mode-btn" onclick="changeRobotMode('MANUAL')">MANUAL (Balas Sendiri)</button>
+        <button id="mode-SEMI" class="mode-btn active" onclick="changeRobotMode('SEMI')">SEMI (Siapkan Draf)</button>
+        <button id="mode-AUTO" class="mode-btn" onclick="changeRobotMode('AUTO')">AUTO (Balas Otomatis)</button>
       </div>
     </div>
 
-    <!-- Navigasi Tab Utama -->
-    <div class="max-w-3xl mx-auto px-4 pb-3">
-      <nav aria-label="Menu Utama" class="grid grid-cols-4 gap-1.5 p-1 bg-slate-100 rounded-2xl border border-slate-200/80">
-        <button type="button" id="nav-tab-buat" data-tab="tab-buat" onclick="switchTab('tab-buat')"
-          class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-blue-600 shadow-xs">
-          1. Buat Pesanan
-        </button>
-        <button type="button" id="nav-tab-lacak" data-tab="tab-lacak" onclick="switchTab('tab-lacak')"
-          class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 relative">
-          2. Cek & Update
-          <span id="activeOrderDot" class="hidden absolute top-1.5 right-2 w-2 h-2 rounded-full bg-emerald-500"></span>
-        </button>
-        <button type="button" id="nav-tab-alur" data-tab="tab-alur" onclick="switchTab('tab-alur')"
-          class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
-          3. Cara Kerja
-        </button>
-        <button type="button" id="nav-tab-aturan" data-tab="tab-aturan" onclick="switchTab('tab-aturan')"
-          class="tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
-          4. Aturan
-        </button>
-      </nav>
+    <!-- STATISTIK RINGKAS -->
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">Total Post FB</div>
+        <div class="stat-val" id="statPosts">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Komen Belum Dibalas</div>
+        <div class="stat-val" id="statKomen">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">DM Belum Dibalas</div>
+        <div class="stat-val" id="statInbox">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Antrean Draf SEMI</div>
+        <div class="stat-val" id="statAntrean">0</div>
+      </div>
     </div>
-  </header>
 
-  <main class="max-w-3xl mx-auto px-4 pt-5">
+    <!-- NAVIGASI UTAMA -->
+    <div class="nav-tabs">
+      <button id="btn-post" class="active" onclick="openTab('post')">1. Posting FB</button>
+      <button id="btn-komen" onclick="openTab('komen')">2. Komen (<span id="tabKomenCount">0</span>)</button>
+      <button id="btn-inbox" onclick="openTab('inbox')">3. DM Inbox (<span id="tabInboxCount">0</span>)</button>
+      <button id="btn-antrean" onclick="openTab('antrean')">4. Antrean (<span id="tabAntreanCount">0</span>)</button>
+      <button id="btn-riwayat" onclick="openTab('riwayat')">5. Riwayat & Analisa</button>
+    </div>
 
-    <!-- ===================================================================
-         TAB 1: FORM BUAT PESANAN BARU
-         =================================================================== -->
-    <section id="tab-buat" class="tab-panel fade-in">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 card-shadow">
-        <div class="mb-4 pb-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold mb-1">Langkah Awal</span>
-            <h2 class="text-lg font-bold text-slate-900">Buat Pesanan Rekber Baru</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Isi data kesepakatan penjual & pembeli untuk menerbitkan kode transaksi.</p>
-          </div>
-          <button type="button" onclick="switchTab('tab-lacak')"
-            class="text-xs font-semibold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-xl transition">
-            Sudah punya kode? Cek di sini →
-          </button>
-        </div>
-
-        <form id="createOrderForm" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Apa yang Ditransaksikan?</label>
-            <div class="grid grid-cols-2 gap-2.5">
-              <label class="cursor-pointer">
-                <input type="radio" name="jenisProduk" value="FISIK" class="peer sr-only" checked />
-                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50/60 transition text-center">
-                  <div class="text-sm font-bold text-slate-800">Barang Fisik</div>
-                  <div class="text-[11px] text-slate-500">Dikirim lewat kurir</div>
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="jenisProduk" value="DIGITAL" class="peer sr-only" />
-                <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50/60 transition text-center">
-                  <div class="text-sm font-bold text-slate-800">Produk Digital</div>
-                  <div class="text-[11px] text-slate-500">Akun, voucher, jasa</div>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Nama / FB Penjual</label>
-              <input type="text" id="penjualFb" placeholder="Nama akun penjual" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp Penjual</label>
-              <input type="tel" id="penjualWa" placeholder="0812xxxxxxxx" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Nama / FB Pembeli</label>
-              <input type="text" id="pembeliFb" placeholder="Nama akun pembeli" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp Pembeli</label>
-              <input type="tel" id="pembeliWa" placeholder="0857xxxxxxxx" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Barang / Jasa</label>
-            <input type="text" id="namaBarang" placeholder="Contoh: HP Second Mulus / Akun Game" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Harga Barang (Rp)</label>
-              <input type="number" id="hargaBarang" min="1000" step="500" placeholder="500000" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-            <div id="ongkirWrapper">
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Ongkos Kirim (Rp)</label>
-              <input type="number" id="ongkir" min="0" step="500" value="0" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Biaya Rekber (Rp)</label>
-              <input type="number" id="feeRekber" min="0" step="500" value="5000" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Pembeli Transfer Lewat</label>
-              <select id="metodeBayar" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="SeaBank (Bebas Admin BI-FAST)">SeaBank (Gratis Admin)</option>
-                <option value="BCA">BCA</option>
-                <option value="BRI / Mandiri">BRI / Mandiri</option>
-                <option value="DANA / E-Wallet">DANA / E-Wallet</option>
-                <option value="QRIS">QRIS</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Biaya Admin Cair ke Penjual</label>
-              <select id="biayaTransferCair" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="0">Rp 0 (Gratis Antarbank)</option>
-                <option value="2500">Rp 2.500 (Potong dari Dana Cair)</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Rekening / E-Wallet Penjual (Untuk Pencairan)</label>
-            <input type="text" id="rekeningPenjual" placeholder="Contoh: BCA 1234567890 a.n. Budi Santoso" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
-            <div class="flex justify-between text-slate-600">
-              <span>Total yang Harus Ditransfer Pembeli:</span>
-              <span id="previewTotalBayar" class="font-bold text-slate-900 text-sm">Rp 5.000</span>
-            </div>
-            <div class="flex justify-between text-slate-600">
-              <span>Dana Bersih yang Diterima Penjual:</span>
-              <span id="previewDanaCair" class="font-bold text-emerald-700 text-sm">Rp 0</span>
-            </div>
-          </div>
-
-          <button type="submit" id="btnSubmitOrder"
-            class="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-sm transition">
-            Buat Kartu Pesanan Sekarang
-          </button>
-        </form>
+    <!-- PANEL 1: POSTING FACEBOOK -->
+    <div id="panel-post" class="card">
+      <h2>Buat Postingan Facebook Page</h2>
+      <div class="row" style="margin-bottom:6px">
+        <button class="chip" onclick="applyCaptionTemplate('promo')">+ Template Promo Kelas</button>
+        <button class="chip" onclick="applyCaptionTemplate('jadwal')">+ Template Jadwal Batch</button>
+        <button class="chip" onclick="applyCaptionTemplate('karya')">+ Template Hasil Jahitan</button>
       </div>
-    </section>
 
-    <!-- ===================================================================
-         TAB 2: CEK KODE TRANSAKSI, KARTU STATUS & UPDATE KONFIRMASI
-         =================================================================== -->
-    <section id="tab-lacak" class="tab-panel hidden space-y-4 fade-in">
-      <!-- Pencarian Kode -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 card-shadow">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-sm font-bold text-slate-900">Cek Kode Transaksi</h2>
-            <p class="text-xs text-slate-500">Masukkan kode (contoh: <span class="font-mono font-semibold text-slate-700">RKB-8492</span>) untuk melihat status atau kirim konfirmasi.</p>
-          </div>
-          <form id="searchForm" class="flex w-full sm:w-auto gap-2">
-            <input type="text" id="searchKodeInput" placeholder="Contoh: RKB-8492" required
-              class="w-full sm:w-48 px-3.5 py-2.5 text-sm font-mono uppercase rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            <button type="submit" id="btnSearch"
-              class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-xl transition shrink-0">
-              Buka Kartu
-            </button>
-          </form>
+      <label for="caption">Caption Konten</label>
+      <textarea id="caption" placeholder="Tulis info kursus menjahit, jadwal kelas, atau promo di sini..."></textarea>
+
+      <div class="row">
+        <div style="flex:1; min-width:160px">
+          <label for="mediaType">Jenis Media</label>
+          <select id="mediaType">
+            <option value="image">Foto (URL Publik)</option>
+            <option value="video">Video (URL Publik)</option>
+          </select>
+        </div>
+        <div style="flex:2; min-width:220px">
+          <label for="mediaUrl">URL Foto / Video (Opsional)</label>
+          <input id="mediaUrl" type="url" placeholder="https://... (kosongkan jika teks saja)" />
         </div>
       </div>
 
-      <!-- State Kosong -->
-      <div id="emptyOrderState" class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
-        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-3 font-bold text-lg">#</div>
-        <h3 class="text-base font-bold text-slate-800">Belum Ada Kartu Transaksi Dibuka</h3>
-        <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto leading-relaxed">
-          Ketik <strong>Kode Transaksi</strong> pada kolom di atas, atau buka tab <strong>1. Buat Pesanan</strong> untuk membuat transaksi baru.
-        </p>
-        <button type="button" onclick="switchTab('tab-buat')"
-          class="mt-4 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
-          + Buat Pesanan Baru
-        </button>
+      <div class="row" style="margin-top:14px">
+        <button id="btnSendPost" class="primary" onclick="publishPost()">Publikasikan ke Facebook</button>
       </div>
+      <div id="postToast" class="toast"></div>
+    </div>
 
-      <!-- Kartu Pesanan Aktif -->
-      <div id="orderCard" class="hidden bg-white rounded-2xl border border-slate-200 overflow-hidden card-shadow fade-in">
-        <!-- Header Kartu -->
-        <div class="bg-slate-900 text-white p-5">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2">
-                <span id="cardKode" class="font-mono text-lg font-extrabold tracking-wide text-blue-300">RKB-0000</span>
-                <span id="cardJenisBadge" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-800 text-slate-200 border border-slate-700">FISIK</span>
-              </div>
-              <p id="cardWaktu" class="text-[11px] text-slate-400 mt-0.5">-</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" id="btnRefreshCard"
-                class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
-                ↻ Segarkan
-              </button>
-              <span id="cardStatusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
-                MENUNGGU PEMBAYARAN
-              </span>
-            </div>
-          </div>
-
-          <!-- 4 Tab Progress Status -->
-          <div class="mt-4 pt-4 border-t border-slate-800 grid grid-cols-4 gap-1.5 text-center text-[10px]">
-            <div id="step1" class="p-1.5 rounded-lg bg-blue-600 text-white font-semibold">1. Dibuat</div>
-            <div id="step2" class="p-1.5 rounded-lg bg-slate-800 text-slate-400">2. Dana Masuk</div>
-            <div id="step3" class="p-1.5 rounded-lg bg-slate-800 text-slate-400">3. Dikirim</div>
-            <div id="step4" class="p-1.5 rounded-lg bg-slate-800 text-slate-400">4. Selesai</div>
-          </div>
-        </div>
-
-        <!-- Rincian Kartu -->
-        <div class="p-5 space-y-4 text-sm">
-          <div>
-            <div class="text-xs text-slate-500">Barang / Jasa yang Dibeli</div>
-            <div id="cardBarang" class="font-bold text-slate-900 text-base mt-0.5">-</div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
-            <div>
-              <span class="text-slate-500 block">Penjual</span>
-              <span id="cardPenjual" class="font-bold text-slate-800">-</span>
-            </div>
-            <div>
-              <span class="text-slate-500 block">Pembeli</span>
-              <span id="cardPembeli" class="font-bold text-slate-800">-</span>
-            </div>
-            <div>
-              <span class="text-slate-500 block">Transfer Lewat</span>
-              <span id="cardMetode" class="font-semibold text-slate-700">-</span>
-            </div>
-            <div>
-              <span class="text-slate-500 block">Rekening Penjual</span>
-              <span id="cardRekeningPenjual" class="font-semibold text-slate-700">-</span>
-            </div>
-          </div>
-
-          <div class="border-t border-b border-slate-100 py-3 space-y-1.5 text-xs">
-            <div class="flex justify-between text-slate-600"><span>Harga Barang</span><span id="cardHarga" class="font-medium text-slate-800">Rp 0</span></div>
-            <div id="cardOngkirRow" class="flex justify-between text-slate-600"><span>Ongkos Kirim</span><span id="cardOngkir" class="font-medium text-slate-800">Rp 0</span></div>
-            <div class="flex justify-between text-slate-600"><span>Biaya Rekber</span><span id="cardFee" class="font-medium text-slate-800">Rp 0</span></div>
-            <div class="flex justify-between text-slate-600"><span>Admin Antarbank</span><span id="cardPotonganBank" class="font-medium text-slate-800">Rp 0</span></div>
-            <div class="flex justify-between pt-2 border-t border-slate-100 text-sm font-bold text-slate-900">
-              <span>Total Transfer Pembeli</span><span id="cardTotalBayar" class="text-blue-600">Rp 0</span>
-            </div>
-            <div class="flex justify-between text-xs font-bold text-emerald-700">
-              <span>Dana Cair ke Penjual</span><span id="cardDanaCair">Rp 0</span>
-            </div>
-          </div>
-
-          <div class="space-y-2 text-xs">
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <span class="font-semibold text-slate-700 block mb-0.5">Catatan Pembayaran Pembeli:</span>
-              <span id="cardBuktiBayar" class="text-slate-600">Pembeli belum konfirmasi transfer.</span>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <span id="cardLabelResi" class="font-semibold text-slate-700 block mb-0.5">Nomor Resi / Info Pengiriman:</span>
-              <span id="cardResi" class="text-slate-600">Menunggu penjual mengirim barang/akses.</span>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-            <button type="button" id="btnCopyFormat"
-              class="py-2.5 px-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 font-semibold text-xs transition">
-              Salin Rincian ke Chat FB / WA
-            </button>
-            <a id="btnSendWaAdmin" href="#" target="_blank" rel="noopener"
-              class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs text-center transition">
-              Chat WhatsApp Admin
-            </a>
-          </div>
-        </div>
-
-        <!-- Panel Update Status -->
-        <div class="bg-slate-50 border-t border-slate-200 p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Ubah Status Pesanan</h4>
-            <span class="text-[11px] text-slate-500">Gunakan PIN masing-masing</span>
-          </div>
-
-          <form id="actionStatusForm" class="space-y-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih Tindakan Anda</label>
-              <select id="nextActionSelect" class="w-full px-3 py-2.5 text-xs font-semibold rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="BAYAR_PEMBELI">1. [Pembeli] Saya Sudah Transfer ke Admin</option>
-                <option value="VERIFIKASI_ADMIN">2. [Admin] Dana Masuk & Ditahan</option>
-                <option value="KIRIM_PENJUAL">3. [Penjual] Barang / Akun Sudah Dikirim</option>
-                <option value="SELESAI_PEMBELI">4. [Pembeli] Barang Diterima Aman (Cairkan Dana)</option>
-                <option value="CAIR_ADMIN">5. [Admin] Dana Sudah Ditransfer ke Penjual</option>
-                <option value="SENGKETA">! Ajukan Komplain / Bantuan Admin</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan / Nomor Resi / Nama Pengirim</label>
-              <input type="text" id="actionNoteInput" placeholder="Contoh: Sudah transfer a.n. Andi / Resi JNE 123456"
-                class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Masukkan PIN Anda</label>
-                <input type="password" id="actionPinInput" maxlength="8" placeholder="4 digit PIN" required
-                  class="w-full px-3 py-2 text-xs font-mono rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
-              </div>
-              <div class="flex items-end">
-                <button type="submit" id="btnUpdateStatus"
-                  class="w-full py-2 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition h-[34px]">
-                  Kirim Konfirmasi
-                </button>
-              </div>
-            </div>
-          </form>
-        </div>
+    <!-- PANEL 2: KOMENTAR FACEBOOK -->
+    <div id="panel-komen" class="card" style="display:none">
+      <div class="header-top">
+        <h2>Komentar Masuk Facebook</h2>
+        <button id="btnSyncKomen" onclick="syncComments()">Tarik Komen Terbaru</button>
       </div>
-    </section>
+      <p class="sub">Balasan otomatis terkirim ke Facebook dan tercatat di tab <b>KOMEN</b>.</p>
+      <div id="komenList" class="feed-list"></div>
+    </div>
 
-    <!-- ===================================================================
-         TAB 3: CARA KERJA TRANSAKSI AMAN
-         =================================================================== -->
-    <section id="tab-alur" class="tab-panel hidden fade-in">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 card-shadow space-y-4">
-        <div class="border-b border-slate-100 pb-3">
-          <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold mb-1">Panduan Pengguna</span>
-          <h2 class="text-lg font-bold text-slate-900">4 Langkah Cara Kerja RekberKilat FB</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Alur sederhana agar penjual dan pembeli sama-sama tenang saat bertransaksi.</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100 space-y-1">
-            <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-600 text-white font-bold text-[11px]">Langkah 1: Buat Pesanan</span>
-            <h3 class="font-bold text-slate-900 text-sm pt-1">Isi Formulir & Dapatkan Kode</h3>
-            <p class="text-slate-600 leading-relaxed">Penjual atau pembeli mengisi detail barang dan harga di tab <strong>1. Buat Pesanan</strong>. Sistem akan menerbitkan <strong>Kode Transaksi</strong> beserta <strong>PIN Pembeli</strong> dan <strong>PIN Penjual</strong> secara terpisah.</p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100 space-y-1">
-            <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-600 text-white font-bold text-[11px]">Langkah 2: Pembeli Transfer</span>
-            <h3 class="font-bold text-slate-900 text-sm pt-1">Dana Ditahan Aman oleh Admin</h3>
-            <p class="text-slate-600 leading-relaxed">Pembeli mentransfer total pembayaran ke rekening resmi Admin, lalu melakukan konfirmasi di tab <strong>2. Cek & Update</strong> menggunakan <strong>PIN Pembeli</strong>.</p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100 space-y-1">
-            <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-600 text-white font-bold text-[11px]">Langkah 3: Penjual Kirim</span>
-            <h3 class="font-bold text-slate-900 text-sm pt-1">Input Resi atau Serah Terima Akun</h3>
-            <p class="text-slate-600 leading-relaxed">Setelah status berubah menjadi <strong>Dana Aman di Admin</strong>, penjual mengirim paket atau akun lalu menginput resi/bukti memakai <strong>PIN Penjual</strong>.</p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100 space-y-1">
-            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-600 text-white font-bold text-[11px]">Langkah 4: Dana Cair</span>
-            <h3 class="font-bold text-slate-900 text-sm pt-1">Barang Dicek & Dana Diteruskan</h3>
-            <p class="text-slate-600 leading-relaxed">Setelah barang/akun diterima dan dicek sesuai kesepakatan, pembeli mengonfirmasi selesai memakai <strong>PIN Pembeli</strong> dan Admin mencairkan dana ke penjual.</p>
-          </div>
-        </div>
-
-        <div class="pt-2">
-          <button type="button" onclick="switchTab('tab-buat')"
-            class="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm rounded-xl transition">
-            Mulai Buat Pesanan Sekarang →
-          </button>
-        </div>
+    <!-- PANEL 3: DM / INBOX MESSENGER -->
+    <div id="panel-inbox" class="card" style="display:none">
+      <div class="header-top">
+        <h2>DM / Inbox Messenger</h2>
+        <button id="btnSyncInbox" onclick="syncInbox()">Tarik DM Terbaru</button>
       </div>
-    </section>
+      <p class="sub">Catatan: Facebook Messenger hanya mengizinkan balas DM dalam <b>24 jam</b> sejak pesan masuk.</p>
+      <div id="inboxList" class="feed-list"></div>
+    </div>
 
-    <!-- ===================================================================
-         TAB 4: ATURAN KEAMANAN TRANSAKSI
-         =================================================================== -->
-    <section id="tab-aturan" class="tab-panel hidden fade-in">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 card-shadow space-y-4">
-        <div class="border-b border-slate-100 pb-3">
-          <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-700 text-xs font-semibold mb-1">Wajib Dibaca</span>
-          <h2 class="text-lg font-bold text-slate-900">Aturan Keamanan Bersama</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Patuhi 3 aturan utama berikut agar transaksi Anda terlindungi sepenuhnya.</p>
-        </div>
-
-        <div class="space-y-3 text-xs text-slate-600">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-            <strong class="text-slate-900 text-sm block mb-1">1. Rekam Video Saat Buka Paket / Login Pertama Kali</strong>
-            <p class="leading-relaxed">Pembeli wajib merekam video tanpa jeda (*uncut*) sejak paket masih tersegel (untuk barang fisik) atau saat pertama kali login dan mengubah data akun (untuk produk digital). Video ini merupakan syarat wajib apabila terjadi komplain atau ketidaksesuaian barang.</p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-            <strong class="text-slate-900 text-sm block mb-1">2. Jaga Kerahasiaan PIN Masing-Masing</strong>
-            <p class="leading-relaxed">Sistem memisahkan <strong>PIN Pembeli</strong> dan <strong>PIN Penjual</strong>. Jangan pernah memberikan PIN Pembeli kepada penjual atau pihak lain sebelum barang/akun benar-benar diterima dan dicek dengan teliti.</p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-            <strong class="text-slate-900 text-sm block mb-1">3. Transfer Hanya ke Rekening Resmi Admin</strong>
-            <p class="leading-relaxed">Pastikan nomor rekening atau e-wallet tujuan transfer sesuai dengan informasi resmi yang dikonfirmasi langsung oleh Admin <strong>RekberKilat FB</strong>. Waspada terhadap pihak yang mengatasnamakan admin melalui pesan pribadi.</p>
-          </div>
-        </div>
+    <!-- PANEL 4: ANTREAN SEMI-OTOMATIS -->
+    <div id="panel-antrean" class="card" style="display:none">
+      <div class="header-top">
+        <h2>Antrean Draf Balasan (Mode SEMI)</h2>
+        <button class="ghost" onclick="loadDashboard()">Refresh Antrean</button>
       </div>
-    </section>
+      <p class="sub">Setujui draf balasan yang disiapkan robot sebelum dikirim ke user.</p>
+      <div id="antreanList" class="feed-list"></div>
+    </div>
 
-  </main>
-
-  <!-- Modal PIN -->
-  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4 fade-in">
-      <div class="flex items-center justify-between">
-        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Pesanan Berhasil Dibuat</span>
-        <button type="button" id="closePinModal" class="text-slate-400 hover:text-slate-700 text-lg font-bold">&times;</button>
+    <!-- PANEL 5: RIWAYAT & ANALISA -->
+    <div id="panel-riwayat" class="card" style="display:none">
+      <div class="header-top">
+        <h2>Analisa Minat & Riwayat Posting</h2>
+        <button class="ghost" onclick="loadAnalytics()">Hitung Analisa</button>
       </div>
-      <div>
-        <p class="text-xs text-slate-500">Simpan Kode Transaksi Ini:</p>
-        <p id="modalKode" class="text-2xl font-mono font-extrabold text-blue-600">RKB-0000</p>
-      </div>
-      <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-2 text-xs">
-        <p class="font-bold text-amber-900">Bagikan PIN Berikut Secara Terpisah (Jangan Tertukar):</p>
-        <div class="flex justify-between items-center bg-white p-2 rounded-lg border border-amber-200">
-          <span class="text-slate-600">PIN Khusus Pembeli:</span>
-          <span id="modalPinPembeli" class="font-mono font-extrabold text-sm text-slate-900">0000</span>
-        </div>
-        <div class="flex justify-between items-center bg-white p-2 rounded-lg border border-amber-200">
-          <span class="text-slate-600">PIN Khusus Penjual:</span>
-          <span id="modalPinPenjual" class="font-mono font-extrabold text-sm text-slate-900">0000</span>
-        </div>
-      </div>
-      <div class="flex gap-2">
-        <button type="button" id="btnCopyModalInfo" class="flex-1 py-2.5 px-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition">Salin Kode & PIN</button>
-        <button type="button" id="btnCloseModalOk" class="py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs rounded-xl transition">Lihat Kartu</button>
-      </div>
+      <div id="analisaBox" class="msg-bubble" style="margin-top:10px">Klik <b>Hitung Analisa</b> untuk melihat topik terbanyak (Harga / Jadwal / Daftar).</div>
+      <div id="riwayatList" class="feed-list"></div>
     </div>
   </div>
-
-  <!-- Toast Notifikasi -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg max-w-xs"></div>
 
   <script>
-    const CONFIG = {
-      GAS_WEB_APP_URL: "https://script.google.com/macros/s/AKfycbyamviO7PlRrtOb37-WXrhNYVMbl6UEWbnJbXyim-tcrNkVvBufefzH7mRFdRIn768n-A/exec",
-      ADMIN_WA_NUMBER: "6289525806322",
-      PUBLIC_SITE_URL: "https://rekberkilat.vercel.app/"
-    };
-
-    let currentOrder = null;
-    let lastCreatedPins = null;
-
-    // Navigasi antar Tab Utama
-    function switchTab(tabId) {
-      document.querySelectorAll(".tab-panel").forEach((panel) => {
-        panel.classList.add("hidden");
-      });
-      const target = document.getElementById(tabId);
-      if (target) target.classList.remove("hidden");
-
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        const isActive = btn.getAttribute("data-tab") === tabId;
-        btn.className = isActive
-          ? "tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-blue-600 shadow-xs relative"
-          : "tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 relative";
-      });
-    }
-
-    function formatRp(angka) {
-      return "Rp " + Number(angka || 0).toLocaleString("id-ID");
-    }
-
-    function showToast(msg, isError = false) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.className = `fixed bottom-5 right-5 z-50 text-xs font-semibold px-4 py-3 rounded-xl shadow-lg fade-in max-w-xs ${isError ? "bg-red-600 text-white" : "bg-slate-900 text-white"}`;
-      el.classList.remove("hidden");
-      setTimeout(() => el.classList.add("hidden"), 3800);
-    }
-
-    function copyTextSafe(text, msg) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      showToast(msg);
-    }
-
-    document.querySelectorAll('input[name="jenisProduk"]').forEach((radio) => {
-      radio.addEventListener("change", () => {
-        const w = document.getElementById("ongkirWrapper");
-        const inp = document.getElementById("ongkir");
-        if (radio.value === "DIGITAL" && radio.checked) {
-          inp.value = 0;
-          w.classList.add("opacity-40", "pointer-events-none");
-        } else {
-          w.classList.remove("opacity-40", "pointer-events-none");
-        }
-        updatePricePreview();
-      });
-    });
-
-    function updatePricePreview() {
-      const harga = Number(document.getElementById("hargaBarang").value || 0);
-      const ongkir = Number(document.getElementById("ongkir").value || 0);
-      const fee = Number(document.getElementById("feeRekber").value || 0);
-      const pot = Number(document.getElementById("biayaTransferCair").value || 0);
-      document.getElementById("previewTotalBayar").textContent = formatRp(harga + ongkir + fee);
-      document.getElementById("previewDanaCair").textContent = formatRp(Math.max(0, harga + ongkir - pot));
-    }
-
-    ["hargaBarang", "ongkir", "feeRekber", "biayaTransferCair"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", updatePricePreview);
-      document.getElementById(id).addEventListener("change", updatePricePreview);
-    });
-
-    function normalizeStatus(raw) {
-      const clean = String(raw || "MENUNGGU_PEMBAYARAN").trim().toUpperCase().replace(/[\s-]+/g, "_");
-      if (clean.includes("KONFIRMASI") && clean.includes("BAYAR")) return "KONFIRMASI_BAYAR";
-      if (clean.includes("TAHAN") || clean.includes("VERIFIKASI") || clean.includes("DANA_MASUK")) return "DANA_DITAHAN";
-      if (clean.includes("KIRIM")) return "DIKIRIM";
-      if (clean.includes("TERIMA") && clean.includes("PEMBELI")) return "DITERIMA_PEMBELI";
-      if (clean.includes("SELESAI") || clean.includes("CAIR")) return "SELESAI";
-      if (clean.includes("SENGKETA") || clean.includes("KOMPLAIN") || clean.includes("MEDIASI")) return "SENGKETA";
-      return "MENUNGGU_PEMBAYARAN";
-    }
-
-    function renderOrderCard(order) {
-      const st = normalizeStatus(order.status);
-      currentOrder = { ...order, status: st };
-
-      document.getElementById("emptyOrderState").classList.add("hidden");
-      document.getElementById("orderCard").classList.remove("hidden");
-      document.getElementById("activeOrderDot").classList.remove("hidden");
-      document.getElementById("searchKodeInput").value = order.kode;
-
-      document.getElementById("cardKode").textContent = order.kode;
-      document.getElementById("cardJenisBadge").textContent = order.jenisProduk;
-      document.getElementById("cardWaktu").textContent = "Dibuat: " + order.waktu;
-      document.getElementById("cardBarang").textContent = order.namaBarang;
-      document.getElementById("cardPenjual").textContent = `${order.penjualFb} (${order.penjualWa})`;
-      document.getElementById("cardPembeli").textContent = `${order.pembeliFb} (${order.pembeliWa})`;
-      document.getElementById("cardMetode").textContent = order.metodeBayar;
-      document.getElementById("cardRekeningPenjual").textContent = order.rekeningPenjual;
-
-      document.getElementById("cardHarga").textContent = formatRp(order.harga);
-      document.getElementById("cardOngkir").textContent = formatRp(order.ongkir);
-      document.getElementById("cardFee").textContent = formatRp(order.fee);
-      document.getElementById("cardPotonganBank").textContent = formatRp(order.potonganBank);
-      document.getElementById("cardTotalBayar").textContent = formatRp(order.totalBayar);
-      document.getElementById("cardDanaCair").textContent = formatRp(order.danaCair);
-
-      if (order.jenisProduk === "DIGITAL") {
-        document.getElementById("cardOngkirRow").classList.add("hidden");
-        document.getElementById("cardLabelResi").textContent = "Info Serah Terima Akun / Produk:";
-      } else {
-        document.getElementById("cardOngkirRow").classList.remove("hidden");
-        document.getElementById("cardLabelResi").textContent = "Nomor Resi Pengiriman:";
-      }
-
-      document.getElementById("cardBuktiBayar").textContent = order.buktiBayar || "Pembeli belum konfirmasi transfer.";
-      document.getElementById("cardResi").textContent = order.resi || "Menunggu penjual mengirim barang/akses.";
-
-      const badge = document.getElementById("cardStatusBadge");
-      const s1 = document.getElementById("step1");
-      const s2 = document.getElementById("step2");
-      const s3 = document.getElementById("step3");
-      const s4 = document.getElementById("step4");
-      const sel = document.getElementById("nextActionSelect");
-
-      const off = "p-1.5 rounded-lg bg-slate-800 text-slate-400 transition-colors";
-      const blue = "p-1.5 rounded-lg bg-blue-600 text-white font-semibold transition-colors";
-      const amber = "p-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold transition-colors";
-      const green = "p-1.5 rounded-lg bg-emerald-600 text-white font-semibold transition-colors";
-      const red = "p-1.5 rounded-lg bg-red-600 text-white font-semibold transition-colors";
-
-      [s1, s2, s3, s4].forEach((el) => { el.className = off; });
-      s1.className = blue;
-
-      if (st === "MENUNGGU_PEMBAYARAN") {
-        badge.textContent = "MENUNGGU PEMBAYARAN";
-        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30";
-        sel.value = "BAYAR_PEMBELI";
-      } else if (st === "KONFIRMASI_BAYAR") {
-        badge.textContent = "DICEK ADMIN";
-        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30";
-        s2.className = amber;
-        sel.value = "VERIFIKASI_ADMIN";
-      } else if (st === "DANA_DITAHAN") {
-        badge.textContent = "DANA AMAN DI ADMIN";
-        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-400/30";
-        s2.className = blue;
-        sel.value = "KIRIM_PENJUAL";
-      } else if (st === "DIKIRIM") {
-        badge.textContent = order.jenisProduk === "DIGITAL" ? "AKSES DIKIRIM" : "BARANG DIKIRIM";
-        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30";
-        s2.className = blue;
-        s3.className = blue;
-        sel.value = "SELESAI_PEMBELI";
-      } else if (st === "DITERIMA_PEMBELI") {
-        badge.textContent = "PROSES CAIR KE PENJUAL";
-        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30";
-        s2.className = blue;
-        s3.className = blue;
-        s4.className = amber;
-        sel.value = "CAIR_ADMIN";
-      } else if (st === "SELESAI") {
-        badge.textContent = "SELESAI & DANA CAIR";
-        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30";
-        s2.className = blue;
-        s3.className = blue;
-        s4.className = green;
-        sel.value = "CAIR_ADMIN";
-      } else if (st === "SENGKETA") {
-        badge.textContent = "DALAM BANTUAN ADMIN";
-        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-red-500/20 text-red-300 border border-red-400/30";
-        s4.className = red;
-        sel.value = "SENGKETA";
-      }
-
-      document.getElementById("btnSendWaAdmin").href = `https://wa.me/${CONFIG.ADMIN_WA_NUMBER}?text=${encodeURIComponent(buildShareSummary(currentOrder))}`;
-    }
-
-    function buildShareSummary(order) {
-      return [
-        `*KARTU TRANSAKSI REKBER (${order.kode})*`,
-        `Jenis: ${order.jenisProduk}`,
-        `Barang: ${order.namaBarang}`,
-        `Penjual: ${order.penjualFb}`,
-        `Pembeli: ${order.pembeliFb}`,
-        `Total Transfer: ${formatRp(order.totalBayar)} (${order.metodeBayar})`,
-        `Dana Cair Penjual: ${formatRp(order.danaCair)}`,
-        `Status: ${order.status}`,
-        ``,
-        `Cek & update status pesanan di:`,
-        `${CONFIG.PUBLIC_SITE_URL}`,
-        `(Masukkan kode: *${order.kode}*)`
-      ].join("\n");
-    }
-
-    document.getElementById("createOrderForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("btnSubmitOrder");
-      btn.disabled = true;
-      btn.textContent = "Membuat kartu...";
-
-      const jenisProduk = document.querySelector('input[name="jenisProduk"]:checked').value;
-      const harga = Number(document.getElementById("hargaBarang").value || 0);
-      const ongkir = jenisProduk === "DIGITAL" ? 0 : Number(document.getElementById("ongkir").value || 0);
-      const fee = Number(document.getElementById("feeRekber").value || 0);
-      const potonganBank = Number(document.getElementById("biayaTransferCair").value || 0);
-
-      const payload = {
-        action: "create",
-        kode: "RKB-" + Math.floor(1000 + Math.random() * 9000),
-        waktu: new Date().toLocaleString("id-ID"),
-        jenisProduk,
-        penjualFb: document.getElementById("penjualFb").value.trim(),
-        penjualWa: document.getElementById("penjualWa").value.trim(),
-        pembeliFb: document.getElementById("pembeliFb").value.trim(),
-        pembeliWa: document.getElementById("pembeliWa").value.trim(),
-        namaBarang: document.getElementById("namaBarang").value.trim(),
-        harga, ongkir, fee, potonganBank,
-        totalBayar: harga + ongkir + fee,
-        danaCair: Math.max(0, harga + ongkir - potonganBank),
-        metodeBayar: document.getElementById("metodeBayar").value,
-        rekeningPenjual: document.getElementById("rekeningPenjual").value.trim(),
-        pinPembeli: String(Math.floor(1000 + Math.random() * 9000)),
-        pinPenjual: String(Math.floor(1000 + Math.random() * 9000)),
-        status: "MENUNGGU_PEMBAYARAN"
-      };
-
-      try {
-        const res = await fetch(CONFIG.GAS_WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        const result = JSON.parse(await res.text());
-
-        if (result.status === "success") {
-          renderOrderCard(result.data || payload);
-          switchTab("tab-lacak"); // Otomatis pindah ke tab kartu transaksi
-          lastCreatedPins = { kode: payload.kode, pinPembeli: payload.pinPembeli, pinPenjual: payload.pinPenjual };
-          document.getElementById("modalKode").textContent = payload.kode;
-          document.getElementById("modalPinPembeli").textContent = payload.pinPembeli;
-          document.getElementById("modalPinPenjual").textContent = payload.pinPenjual;
-          document.getElementById("pinModal").classList.remove("hidden");
-          e.target.reset();
-          updatePricePreview();
-          showToast("Kartu pesanan berhasil dibuat!");
-        } else {
-          showToast(result.message || "Gagal membuat pesanan.", true);
-        }
-      } catch (err) {
-        showToast("Gagal terhubung ke server: " + err.message, true);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Buat Kartu Pesanan Sekarang";
-      }
-    });
-
-    async function fetchAndRenderOrder(kode) {
-      try {
-        const res = await fetch(`${CONFIG.GAS_WEB_APP_URL}?action=get&kode=${encodeURIComponent(kode)}`);
-        const result = JSON.parse(await res.text());
-        if (result.status === "success" && result.data) {
-          renderOrderCard(result.data);
-          showToast("Data pesanan diperbarui.");
-        } else {
-          showToast(result.message || "Kode transaksi tidak ditemukan.", true);
-        }
-      } catch (err) {
-        showToast("Gagal memuat data: " + err.message, true);
-      }
-    }
-
-    document.getElementById("searchForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const kode = document.getElementById("searchKodeInput").value.trim().toUpperCase();
-      if (!kode) return;
-      const btn = document.getElementById("btnSearch");
-      btn.disabled = true;
-      btn.textContent = "Mencari...";
-      await fetchAndRenderOrder(kode);
-      btn.disabled = false;
-      btn.textContent = "Buka Kartu";
-    });
-
-    document.getElementById("btnRefreshCard").addEventListener("click", async () => {
-      if (!currentOrder || !currentOrder.kode) return;
-      const btn = document.getElementById("btnRefreshCard");
-      btn.disabled = true;
-      btn.textContent = "Memuat...";
-      await fetchAndRenderOrder(currentOrder.kode);
-      btn.disabled = false;
-      btn.textContent = "↻ Segarkan";
-    });
-
-    document.getElementById("actionStatusForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentOrder) return;
-      const btn = document.getElementById("btnUpdateStatus");
-      btn.disabled = true;
-      btn.textContent = "Menyimpan...";
-
-      const selectedAction = document.getElementById("nextActionSelect").value;
-      const updatePayload = {
-        action: "update",
-        kode: currentOrder.kode,
-        stepAction: selectedAction,
-        note: document.getElementById("actionNoteInput").value.trim(),
-        pin: document.getElementById("actionPinInput").value.trim()
-      };
-
-      try {
-        const res = await fetch(CONFIG.GAS_WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(updatePayload)
-        });
-        const result = JSON.parse(await res.text());
-
-        if (result.status === "success") {
-          const map = {
-            BAYAR_PEMBELI: "KONFIRMASI_BAYAR",
-            VERIFIKASI_ADMIN: "DANA_DITAHAN",
-            KIRIM_PENJUAL: "DIKIRIM",
-            SELESAI_PEMBELI: "DITERIMA_PEMBELI",
-            CAIR_ADMIN: "SELESAI",
-            SENGKETA: "SENGKETA"
-          };
-          renderOrderCard(result.data ? { ...currentOrder, ...result.data } : { ...currentOrder, status: map[selectedAction] });
-          document.getElementById("actionNoteInput").value = "";
-          document.getElementById("actionPinInput").value = "";
-          showToast("Status pesanan berhasil diperbarui!");
-        } else {
-          showToast(result.message || "PIN salah atau tindakan tidak sesuai.", true);
-        }
-      } catch (err) {
-        showToast("Gagal mengirim konfirmasi: " + err.message, true);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Kirim Konfirmasi";
-      }
-    });
-
-    document.getElementById("btnCopyFormat").addEventListener("click", () => {
-      if (currentOrder) copyTextSafe(buildShareSummary(currentOrder), "Rincian pesanan disalin!");
-    });
-    document.getElementById("closePinModal").addEventListener("click", () => document.getElementById("pinModal").classList.add("hidden"));
-    document.getElementById("btnCloseModalOk").addEventListener("click", () => document.getElementById("pinModal").classList.add("hidden"));
-    document.getElementById("btnCopyModalInfo").addEventListener("click", () => {
-      if (lastCreatedPins) {
-        copyTextSafe(`Kode Rekber: ${lastCreatedPins.kode}\nPIN Pembeli: ${lastCreatedPins.pinPembeli}\nPIN Penjual: ${lastCreatedPins.pinPenjual}`, "Kode & PIN disalin!");
-      }
-    });
-
-    // =========================================================================
-    // ANIMASI TUR PANDUAN AWAL (SPOTLIGHT OVERLAY)
-    // =========================================================================
-    const TOUR_STEPS = [
-      {
-        navId: "nav-tab-aturan",
-        tabId: "tab-aturan",
-        title: "4. Baca Aturan Keamanan Dulu",
-        desc: "Ketahui syarat wajib seperti rekam video buka paket/login & kerahasiaan PIN sebelum bertransaksi."
-      },
-      {
-        navId: "nav-tab-alur",
-        tabId: "tab-alur",
-        title: "3. Pahami Cara Kerjanya",
-        desc: "Lihat 4 langkah singkat bagaimana dana pembeli ditahan aman sampai barang diterima."
-      },
-      {
-        navId: "nav-tab-buat",
-        tabId: "tab-buat",
-        title: "1. Buat Pesanan Baru di Sini",
-        desc: "Isi detail kesepakatan penjual & pembeli untuk menerbitkan Kode Transaksi dan PIN."
-      },
-      {
-        navId: "nav-tab-lacak",
-        tabId: "tab-lacak",
-        title: "2. Cek Status & Konfirmasi PIN",
-        desc: "Masukkan Kode RKB untuk memantau status dana, input resi, atau konfirmasi barang diterima."
-      }
+    const STORAGE_KEY = "SEWING_TRAINING_GAS_URL";
+    const QUICK_REPLIES = [
+      { label: "Info Biaya", text: "Halo Kak! Untuk biaya kursus menjahit mulai dari paket dasar sampai mahir, detail rincian & jadwalnya bisa langsung kami kirimkan ya. Kakak minat kelas reguler atau privat?" },
+      { label: "Jadwal", text: "Halo Kak! Jadwal kelas tersedia setiap Senin–Sabtu (sesi pagi 09.00 & siang 13.00). Kakak bisa pilih hari yang paling luang." },
+      { label: "Daftar", text: "Halo Kak! Siap kami bantu daftarkan. Boleh kirim Nama Lengkap + No. WA + pilihan kelas (Pemula / Lanjutan)?" }
     ];
 
-    let tourIndex = 0;
+    const urlInput = document.getElementById("scriptUrl");
+    urlInput.value = localStorage.getItem(STORAGE_KEY) || "";
 
-    function renderTourStep() {
-      const step = TOUR_STEPS[tourIndex];
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("tour-highlight"));
-
-      const activeBtn = document.getElementById(step.navId);
-      if (activeBtn) activeBtn.classList.add("tour-highlight");
-      switchTab(step.tabId);
-
-      document.getElementById("tourStepBadge").textContent = `Panduan ${tourIndex + 1} dari ${TOUR_STEPS.length}`;
-      document.getElementById("tourTitle").textContent = step.title;
-      document.getElementById("tourDesc").textContent = step.desc;
-      document.getElementById("btnTourNext").textContent = tourIndex === TOUR_STEPS.length - 1 ? "Mulai Pakai ✓" : "Lanjut →";
-
-      const dotsHtml = TOUR_STEPS.map((_, idx) =>
-        `<span class="h-1.5 rounded-full transition-all ${idx === tourIndex ? "w-5 bg-blue-600" : "w-1.5 bg-slate-200"}"></span>`
-      ).join("");
-      document.getElementById("tourDots").innerHTML = dotsHtml;
+    function showToast(elId, msg, isOk = true) {
+      const el = document.getElementById(elId);
+      el.textContent = msg;
+      el.className = "toast show " + (isOk ? "ok" : "err");
     }
 
-    function startTour() {
-      tourIndex = 0;
-      document.getElementById("mainHeader").classList.remove("z-30");
-      document.getElementById("mainHeader").classList.add("z-50");
-      document.getElementById("tourBackdrop").classList.remove("hidden");
-      document.getElementById("tourTooltip").classList.remove("hidden");
-      renderTourStep();
+    function getScriptUrl() {
+      const val = (urlInput.value || localStorage.getItem(STORAGE_KEY) || "").trim();
+      if (!val) throw new Error("Isi dulu URL Web App Google Apps Script (.../exec) di atas.");
+      return val;
     }
 
-    function nextTourStep() {
-      if (tourIndex < TOUR_STEPS.length - 1) {
-        tourIndex++;
-        renderTourStep();
-      } else {
-        endTour();
+    async function apiPost(payload) {
+      const url = getScriptUrl();
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        throw new Error("Respon server tidak valid: " + text.slice(0, 120));
       }
     }
 
-    function endTour() {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("tour-highlight"));
-      document.getElementById("mainHeader").classList.remove("z-50");
-      document.getElementById("mainHeader").classList.add("z-30");
-      document.getElementById("tourBackdrop").classList.add("hidden");
-      document.getElementById("tourTooltip").classList.add("hidden");
-      switchTab("tab-buat"); // Kembali siap di tab Buat Pesanan
+    function openTab(tabName) {
+      ["post", "komen", "inbox", "antrean", "riwayat"].forEach(name => {
+        document.getElementById("btn-" + name).classList.toggle("active", name === tabName);
+        document.getElementById("panel-" + name).style.display = name === tabName ? "block" : "none";
+      });
     }
 
-    updatePricePreview();
-    window.addEventListener("DOMContentLoaded", () => {
-      setTimeout(startTour, 350);
-    });
+    function applyCaptionTemplate(type) {
+      const box = document.getElementById("caption");
+      const templates = {
+        promo: "PENDAFTARAN KURSUS MENJAHIT BATCH BARU DIBUKA!\n\nBelajar dari nol sampai bisa bikin pola & jahit baju sendiri. Praktik langsung menggunakan mesin jahit industri & portable.\n\nKuota terbatas per kelas! Ketik 'INFO' di komentar atau langsung DM kami untuk rincian biaya & jadwal.",
+        jadwal: "JADWAL KELAS MENJAHIT MINGGU INI:\n- Kelas Dasar (Pengenalan Mesin & Pola Dasar)\n- Kelas Terampil (Kemeja, Rok & Gamis)\n- Kelas Privat (Jadwal Fleksibel)\n\nLangsung kirim pesan ke Inbox untuk mengamankan kursi belajar Anda!",
+        karya: "Hasil karya praktik peserta Sewing Training minggu ini! Dari yang awalnya belum pernah pegang mesin jahit, sekarang sudah rapi membuat busana sendiri.\n\nIngin bisa seperti ini juga? Yuk tanya-tanya jadwal kelas terdekat lewat DM!"
+      };
+      box.value = templates[type] || "";
+    }
+
+    function updateModeUI(mode) {
+      const active = (mode || "SEMI").toUpperCase();
+      document.getElementById("activeModeLabel").textContent = active;
+      ["MANUAL", "SEMI", "AUTO"].forEach(m => {
+        document.getElementById("mode-" + m).classList.toggle("active", m === active);
+      });
+    }
+
+    async function saveAndSync() {
+      const val = urlInput.value.trim();
+      if (!val) {
+        showToast("globalToast", "URL Apps Script masih kosong.", false);
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY, val);
+      showToast("globalToast", "Menyimpan URL & menyinkronkan data...", true);
+      await loadDashboard();
+    }
+
+    async function runSetupSheet() {
+      try {
+        showToast("globalToast", "Menyiapkan tab & header di Google Sheet...", true);
+        const res = await apiPost({ action: "setup_sheet" });
+        if (!res.ok) throw new Error(res.error || "Gagal setup sheet");
+        showToast("globalToast", res.message || "Tab & header Sheet berhasil dibuat.", true);
+      } catch (err) {
+        showToast("globalToast", err.message, false);
+      }
+    }
+
+    async function runResetDashboard() {
+      try {
+        showToast("globalToast", "Membersihkan antrean rusak & meluruskan header...", true);
+        const res = await apiPost({ action: "reset_dashboard" });
+        if (!res.ok) throw new Error(res.error || "Gagal reset");
+        showToast("globalToast", res.message || "Reset selesai.", true);
+        await loadDashboard();
+      } catch (err) {
+        showToast("globalToast", err.message, false);
+      }
+    }
+
+    async function changeRobotMode(mode) {
+      try {
+        const res = await apiPost({ action: "set_mode", mode: mode });
+        if (!res.ok) throw new Error(res.error || "Gagal ubah mode");
+        updateModeUI(res.mode);
+        showToast("globalToast", "Mode robot diubah ke: " + res.mode, true);
+      } catch (err) {
+        showToast("globalToast", err.message, false);
+      }
+    }
+
+    async function runAutomationNow() {
+      try {
+        showToast("globalToast", "Menjalankan otomatisasi...", true);
+        const res = await apiPost({ action: "run_automation" });
+        if (!res.ok) throw new Error(res.error || "Gagal menjalankan otomatisasi");
+        const auto = res.automation || {};
+        showToast("globalToast", `Otomatisasi selesai (Mode ${auto.mode}): ${auto.dibuat || 0} draf dibuat, ${auto.terkirim || 0} terkirim.`, true);
+        await loadDashboard();
+      } catch (err) {
+        showToast("globalToast", err.message, false);
+      }
+    }
+
+    async function loadDashboard() {
+      const badge = document.getElementById("connBadge");
+      try {
+        const res = await apiPost({ action: "get_dashboard" });
+        if (!res.ok) throw new Error(res.error || "Gagal memuat dashboard");
+
+        badge.textContent = "Terhubung (" + (res.version || "OK") + ")";
+        badge.className = "badge online";
+
+        updateModeUI(res.mode || "SEMI");
+        document.getElementById("statPosts").textContent = res.totalPosts || 0;
+        document.getElementById("statKomen").textContent = res.unrepliedComments || 0;
+        document.getElementById("statInbox").textContent = res.unrepliedInbox || 0;
+        document.getElementById("statAntrean").textContent = res.antreanMenunggu || 0;
+        document.getElementById("tabKomenCount").textContent = res.unrepliedComments || 0;
+        document.getElementById("tabInboxCount").textContent = res.unrepliedInbox || 0;
+        document.getElementById("tabAntreanCount").textContent = res.antreanMenunggu || 0;
+
+        renderComments(res.comments || []);
+        renderInbox(res.inbox || []);
+        renderQueue(res.antrean || []);
+        renderPosts(res.posts || []);
+
+        if (res.warning) {
+          showToast("globalToast", "Terhubung dengan catatan: " + res.warning, false);
+        } else {
+          showToast("globalToast", "Sinkronisasi data Sheet berhasil.", true);
+        }
+      } catch (err) {
+        badge.textContent = "Koneksi Gagal";
+        badge.className = "badge err";
+        showToast("globalToast", err.message, false);
+      }
+    }
+
+    async function publishPost() {
+      const btn = document.getElementById("btnSendPost");
+      btn.disabled = true;
+      showToast("postToast", "Mengirim postingan ke Facebook Page...", true);
+      try {
+        const res = await apiPost({
+          action: "post_fb",
+          caption: document.getElementById("caption").value.trim(),
+          mediaUrl: document.getElementById("mediaUrl").value.trim(),
+          mediaType: document.getElementById("mediaType").value
+        });
+        if (!res.ok) throw new Error(res.error || "Gagal posting");
+        showToast("postToast", "Berhasil terbit di Facebook Page & tercatat di Sheet POSTING!", true);
+        document.getElementById("caption").value = "";
+        document.getElementById("mediaUrl").value = "";
+        await loadDashboard();
+      } catch (err) {
+        showToast("postToast", "Error: " + err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function syncComments() {
+      const btn = document.getElementById("btnSyncKomen");
+      btn.disabled = true;
+      btn.textContent = "Menarik...";
+      try {
+        const res = await apiPost({ action: "get_comments" });
+        if (!res.ok) throw new Error(res.error || "Gagal tarik komentar");
+        renderComments(res.items || []);
+        showToast("globalToast", "Sync Komen selesai.", true);
+        await loadDashboard();
+      } catch (err) {
+        showToast("globalToast", err.message, false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Tarik Komen Terbaru";
+      }
+    }
+
+    async function sendCommentReply(commentId, inputId) {
+      const input = document.getElementById(inputId);
+      const replyText = input.value.trim();
+      if (!replyText) return;
+      input.disabled = true;
+      try {
+        const res = await apiPost({
+          action: "reply_comment",
+          commentId: commentId,
+          text: replyText
+        });
+        if (!res.ok) throw new Error(res.error || "Gagal membalas komentar");
+        showToast("globalToast", "Balasan komentar terkirim ke Facebook!", true);
+        await loadDashboard();
+      } catch (err) {
+        input.disabled = false;
+        showToast("globalToast", err.message, false);
+      }
+    }
+
+    async function syncInbox() {
+      const btn = document.getElementById("btnSyncInbox");
+      btn.disabled = true;
+      btn.textContent = "Menarik...";
+      try {
+        const res = await apiPost({ action: "get_inbox" });
+        if (!res.ok) throw new Error(res.error || "Gagal tarik inbox");
+        renderInbox(res.items || []);
+        showToast("globalToast", "Sync Inbox selesai.", true);
+        await loadDashboard();
+      } catch (err) {
+        showToast("globalToast", err.message, false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Tarik DM Terbaru";
+      }
+    }
+
+    async function sendDmReply(psid, inputId) {
+      const input = document.getElementById(inputId);
+      const replyText = input.value.trim();
+      if (!replyText) return;
+      input.disabled = true;
+      try {
+        const res = await apiPost({
+          action: "send_dm",
+          psid: psid,
+          text: replyText
+        });
+        if (!res.ok) throw new Error(res.error || "Gagal membalas DM");
+        showToast("globalToast", "Balasan DM Messenger terkirim!", true);
+        await loadDashboard();
+      } catch (err) {
+        input.disabled = false;
+        showToast("globalToast", err.message, false);
+      }
+    }
+
+    async function approveQueue(row) {
+      try {
+        const res = await apiPost({ action: "approve_queue", row: row });
+        if (!res.ok) throw new Error(res.error || "Gagal menyetujui antrean");
+        showToast("globalToast", "Balasan dari antrean berhasil dikirim!", true);
+        await loadDashboard();
+      } catch (err) {
+        showToast("globalToast", err.message, false);
+      }
+    }
+
+    async function rejectQueue(row) {
+      try {
+        const res = await apiPost({ action: "reject_queue", row: row });
+        if (!res.ok) throw new Error(res.error || "Gagal menolak antrean");
+        await loadDashboard();
+      } catch (err) {
+        showToast("globalToast", err.message, false);
+      }
+    }
+
+    async function loadAnalytics() {
+      const box = document.getElementById("analisaBox");
+      box.textContent = "Menghitung analisa...";
+      try {
+        const res = await apiPost({ action: "get_analytics" });
+        if (!res.ok) throw new Error(res.error || "Gagal memuat analisa");
+        const t = res.topik || {};
+        box.innerHTML = `
+          <b>Ringkasan Topik Pertanyaan:</b><br>
+          • Harga/Biaya: ${t.HARGA || 0} | Jadwal: ${t.JADWAL || 0} | Daftar: ${t.DAFTAR || 0} | Lainnya: ${t.LAIN || 0}<br><br>
+          <b>Saran Konten Berikutnya:</b><br>${escapeHtml(res.saran || "-")}
+        `;
+      } catch (err) {
+        box.textContent = "Error: " + err.message;
+      }
+    }
+
+    function fillQuickReply(inputId, text) {
+      const el = document.getElementById(inputId);
+      if (el) {
+        el.value = text;
+        el.focus();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatTs(val) {
+      if (!val) return "-";
+      const d = new Date(val);
+      if (isNaN(d.getTime())) return String(val);
+      return d.toLocaleString("id-ID", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function renderComments(items) {
+      const box = document.getElementById("komenList");
+      if (!items.length) {
+        box.innerHTML = `<div class="sub">Belum ada data komentar. Klik <b>Tarik Komen Terbaru</b>.</div>`;
+        return;
+      }
+      box.innerHTML = items.map((item, idx) => {
+        const inputId = `komen-inp-${idx}`;
+        const status = item.Status || "BELUM DIBALAS";
+        const senderName = item["Sender Name"] || "User FB";
+        const timestamp = formatTs(item.Timestamp);
+        const commentText = item["Comment Text"] || "";
+        const replyText = item["Reply Text"] || "";
+        const commentId = item["Comment ID"] || "";
+        const isDone = status === "DIBALAS";
+        const chipsHtml = QUICK_REPLIES.map(q =>
+          `<button type="button" class="chip" onclick="fillQuickReply('${inputId}', '${escapeHtml(q.text)}')">${escapeHtml(q.label)}</button>`
+        ).join("");
+
+        return `
+          <div class="feed-item">
+            <div class="feed-head">
+              <span class="sender">${escapeHtml(senderName)} <span class="sub">(${escapeHtml(timestamp)})</span></span>
+              <span class="badge ${isDone ? 'online' : 'warn'}">${escapeHtml(status)}</span>
+            </div>
+            <div class="msg-bubble">${escapeHtml(commentText)}</div>
+            ${isDone
+              ? `<div class="replied-box"><b>Balasan Anda:</b> ${escapeHtml(replyText)}</div>`
+              : `<div class="row">${chipsHtml}</div>
+                 <div class="reply-controls">
+                   <input id="${inputId}" type="text" placeholder="Tulis balasan komentar..." />
+                   <button class="primary" onclick="sendCommentReply('${escapeHtml(commentId)}', '${inputId}')">Balas</button>
+                 </div>`
+            }
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderInbox(items) {
+      const box = document.getElementById("inboxList");
+      if (!items.length) {
+        box.innerHTML = `<div class="sub">Belum ada pesan DM masuk. Klik <b>Tarik DM Terbaru</b>.</div>`;
+        return;
+      }
+      box.innerHTML = items.map((item, idx) => {
+        const inputId = `dm-inp-${idx}`;
+        const status = item.Status || "BELUM DIBALAS";
+        const senderName = item["Sender Name"] || "Pengirim FB";
+        const timestamp = formatTs(item.Timestamp);
+        const messageText = item["Incoming Message"] || "";
+        const replyText = item["Reply Message"] || "";
+        const psid = String(item["Sender ID"] || "").replace(/^'/, "").trim();
+        const isDone = status === "DIBALAS";
+        const chipsHtml = QUICK_REPLIES.map(q =>
+          `<button type="button" class="chip" onclick="fillQuickReply('${inputId}', '${escapeHtml(q.text)}')">${escapeHtml(q.label)}</button>`
+        ).join("");
+
+        return `
+          <div class="feed-item">
+            <div class="feed-head">
+              <span class="sender">${escapeHtml(senderName)} <span class="sub">• PSID: ${escapeHtml(psid)} (${escapeHtml(timestamp)})</span></span>
+              <span class="badge ${isDone ? 'online' : 'warn'}">${escapeHtml(status)}</span>
+            </div>
+            <div class="msg-bubble">${escapeHtml(messageText)}</div>
+            ${isDone
+              ? `<div class="replied-box"><b>Balasan DM Anda:</b> ${escapeHtml(replyText)}</div>`
+              : `<div class="row">${chipsHtml}</div>
+                 <div class="reply-controls">
+                   <input id="${inputId}" type="text" placeholder="Tulis balasan DM Messenger..." />
+                   <button class="primary" onclick="sendDmReply('${escapeHtml(psid)}', '${inputId}')">Kirim DM</button>
+                 </div>`
+            }
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderQueue(items) {
+      const box = document.getElementById("antreanList");
+      if (!items.length) {
+        box.innerHTML = `<div class="sub">Tidak ada draf balasan yang menunggu persetujuan.</div>`;
+        return;
+      }
+      box.innerHTML = items.map(item => `
+        <div class="feed-item">
+          <div class="feed-head">
+            <span class="sender">[${escapeHtml(item.Jenis)}] ${escapeHtml(item["Target Nama"])}</span>
+            <span class="badge warn">${escapeHtml(item.Status)}</span>
+          </div>
+          <div class="msg-bubble"><b>Pesan Masuk:</b> ${escapeHtml(item["Isi Asli"])}</div>
+          <div class="replied-box" style="margin-bottom:8px"><b>Saran Balasan:</b> ${escapeHtml(item["Draf Balasan"])}</div>
+          <div class="row">
+            <button class="primary" onclick="approveQueue(${Number(item._row)})">Setujui & Kirim</button>
+            <button class="ghost" onclick="rejectQueue(${Number(item._row)})">Tolak</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderPosts(items) {
+      const box = document.getElementById("riwayatList");
+      if (!items.length) {
+        box.innerHTML = `<div class="sub">Belum ada riwayat postingan di Sheet.</div>`;
+        return;
+      }
+      box.innerHTML = items.map(item => {
+        const timestamp = formatTs(item.Timestamp);
+        const status = item.Status || "SUKSES";
+        const caption = item.Caption || "[Media tanpa caption]";
+        const mediaUrl = item["Media URL"] || "";
+        return `
+          <div class="feed-item">
+            <div class="feed-head">
+              <span class="sender">FB Page • <span class="sub">${escapeHtml(timestamp)}</span></span>
+              <span class="badge ${status === 'SUKSES' ? 'online' : 'err'}">${escapeHtml(status)}</span>
+            </div>
+            <div class="msg-bubble">${escapeHtml(caption)}</div>
+            ${mediaUrl ? `<div class="sub">Media: ${escapeHtml(mediaUrl)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    if (urlInput.value.trim()) {
+      loadDashboard();
+    }
   </script>
 </body>
 </html>
